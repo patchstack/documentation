@@ -1,41 +1,92 @@
 ---
 title: "Drupal Installation"
 
-excerpt: ""
+excerpt: "Install, connect, and update Patchstack Security for Drupal."
 hidden: false
-metadata: 
+metadata:
   robots: "index"
 createdAt: "Wed Dec 21 2022 17:45:01 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Wed May 10 2023 12:25:03 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Mon Nov 30 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 27
 ---
 import { Steps } from '@astrojs/starlight/components';
 
-## Notes
-- At this time, access to (S)FTP is required in order to upload the module manually.
-- The Drupal module will be made available through composer and Drupal.org in 2026.
+Patchstack Security connects your Drupal site to Patchstack App and reports known vulnerabilities in installed software. A site with an active protection license also receives virtual patches and firewall request logging.
 
 ## Requirements
-- Drupal core version 9.4+
-- PHP 5.6+
-- Access to (S)FTP
+
+- Patchstack Security 1.1 declares compatibility with Drupal core 9, 10, 11, and 12. Run a Drupal release that receives security updates on production sites. Drupal 9 has reached end of life. [Patchstack 1.1.0 release](https://www.drupal.org/project/patchstack/releases/1.1.0)
+- Use a PHP version supported by your Drupal core release. Drupal 11 requires PHP 8.3 or later and Drupal 12 requires PHP 8.5 or later. [Drupal PHP requirements](https://www.drupal.org/docs/getting-started/system-requirements/php-requirements)
+- A Drupal site in [Patchstack App](https://app.patchstack.com/sites) and its site API token. [Add your site](/patchstack-app/sites/adding-a-site/)
+- Drupal administrator access and a deployment process that can run Composer. Drush is optional.
 
 ## Installation
-Follow these steps to install the Patchstack connector on your Drupal site.
 
 <Steps>
-1. Download the Drupal connector <a href="https://downloads.patchstack.com/patchstack-drupal-connector.zip">here</a>.
-2. Connect to (S)FTP of your Drupal site.
-3. Navigate to **/web/modules/** and unzip the contents of the zip file into this folder.
-4. Confirm that the **/web/modules/patchstack/** folder exists and this folder contains 3 other folders and files. ![](@images/patchstack-connector-drupal-installation-1.png)
-5. Navigate to the administration area (**/admin/**) on your site.
-6. Navigate to Extend and scroll down to the Patchstack Security item.
-7. Check the box, and click on the Install button. ![](@images/patchstack-connector-drupal-installation-2.png)
-8. After module installation, scroll back down and expand the description to see a "Configure" button. Alternatively, navigate to **/admin/config/development/patchstack**  ![](@images/patchstack-connector-drupal-installation-3.png)
-9. On this page, enter the API key found on the page of your site in the Patchstack App.
-10. Click on the "Save configuration" button. ![](@images/patchstack-connector-drupal-installation-4.png)
-11. After it has been saved, note that the API token is still present in the field and the "Bearer token" field will be filled in. Visit your site in the Patchstack App to view its information and note that it connected to Patchstack.
+1. Run this command from the Drupal project root.
+
+   ```bash
+   composer require 'drupal/patchstack:^1.1'
+   ```
+
+   Composer installs the module and its firewall dependency. If Composer cannot find the package, check your project's Drupal.org Composer repository settings. [Drupal module installation guide](https://www.drupal.org/docs/extending-drupal/installing-modules)
+
+2. In Drupal, go to **Extend** at `/admin/modules`, select **Patchstack Security**, and click **Install**. With Drush, run `drush en patchstack`.
+
+3. Open **Configuration → System → Patchstack**, or go to `/admin/config/development/patchstack`. Enter the **API token** for this Drupal site from Patchstack App, then save. If the site has a protection license, leave **Firewall enabled** selected.
+
+4. In **Connection Status**, confirm that **API Connection** shows **Connected**. For a site with a protection license, also confirm that **License Status** shows **Active**. Check that Patchstack App lists the connected site.
 </Steps>
 
-If you need further help, don't hesitate to reach out to us via live chat at the bottom right corner!
+
+## CLI installation and activation
+
+Use Composer and Drush from the root of an installed Drupal project. Supply the site's API token in the `PATCHSTACK_API_TOKEN` environment variable through your deployment secrets.
+
+```bash
+composer require 'drupal/patchstack:^1.1' --no-interaction
+drush en patchstack -y
+drush patchstack:status
+```
+
+On first install, the connector reads `PATCHSTACK_API_TOKEN` and attempts to activate the connection. Installation can finish while activation is pending. Confirm that **API Connected** shows **Yes**. On a site with a protection license, also confirm that **License Active** and **Firewall Enabled** show **Yes**.
+
+If Patchstack is already enabled or you need to retry with a valid token, run the activation command. Keep shell tracing disabled when passing the token.
+
+```bash
+drush patchstack:activate "$PATCHSTACK_API_TOKEN"
+drush patchstack:status
+```
+
+If a new install could not activate because of a temporary API error, Drupal cron can retry while the token is available in the cron environment. Use `drush patchstack:sync` to sync once the connection is working.
+
+### Provision the site token through the App API
+
+If you have an [App API key with write access](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key), you can provision a Drupal site without opening the App. Send `POST /monitor/site/add` with your App API key in the `UserToken` header, the site's URL in `urls`, and `cms_id` set to `2` for Drupal. Store `sites[<site URL>].oauth.apikey` from the response as the deployment secret `PATCHSTACK_API_TOKEN`. [App API reference](https://api.patchstack.com/app-api/documentation)
+
+For an existing site, use its saved token. If your App API key can read site credentials, you can also retrieve them with `GET /monitor/site/oauth/{siteid}`. Use the returned `secret` followed by a hyphen and the returned `id` as the site token.
+
+## Upgrading
+
+Back up your site and database before updating. Update the package and run the database updates in the same maintenance window before resuming cron.
+
+```bash
+composer update drupal/patchstack --with-all-dependencies
+drush updatedb
+drush cr
+```
+
+If Patchstack is missing from your project’s Composer dependencies or the constraint pins an older release, run `composer require 'drupal/patchstack:^1.1' --with-all-dependencies` in place of the update command. For an older ZIP installation, keep the module installed and make sure Drupal has only one copy of its code in the module search paths before running database updates. You can apply database updates through Drupal's `update.php` if you use the web interface.
+
+When upgrading from 1.0.0 to 1.1.0, database update **9003** adds retry storage for firewall logs and the data used to reject repeated signed connector requests. Apply it before relying on those features or resuming scheduled tasks. [Patchstack 1.1.0 release](https://www.drupal.org/project/patchstack/releases/1.1.0)
+
+## Cron and troubleshooting
+
+Schedule Drupal cron to run regularly. A system cron running `drush cron` every 15 minutes is one option. Patchstack uses Drupal cron to refresh firewall rules, report installed software, check the site's license, and upload firewall logs. The **Scheduled Tasks** panel in **Patchstack settings** shows when these jobs last ran and when they are next due. [Drupal cron setup](https://www.drupal.org/docs/administering-a-drupal-site/cron-automated-tasks) · [Drupal sync intervals](/faq-troubleshooting/plugin/how-often-does-patchstack-sync-data/#drupal)
+
+If the site shows **Not connected**, verify its API token and outbound HTTPS access to Patchstack. Use **Reconnect to Patchstack** in **Patchstack settings** when available. With Drush, use `drush patchstack:status` to check the connection or `drush patchstack:sync` to run a sync.
+
+## Secure the Drupal installer
+
+The module inspects requests that pass through Drupal's normal HTTP middleware. The standalone browser installer at `/core/install.php` runs outside that middleware. On an installed site, block public access to the installer at the web server and keep Drupal core up to date. [Drupal guide to securing the installer](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp)
