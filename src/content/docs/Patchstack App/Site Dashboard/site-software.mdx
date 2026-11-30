@@ -59,7 +59,7 @@ To update across all your sites at once, use the [Packages overview](/patchstack
 
 ## Automatic updates
 
-Patchstack no longer updates plugins, themes or core automatically, and there is no setting to switch it on. Instead, [Patchstack protection](/patchstack-app/site-dashboard/protection/app-protection-overview/) blocks attacks on known vulnerabilities with virtual patches, without changing your site, so you decide when to update. Protection is included in paid plans and costs $5 / site per month on the Personal plan.
+Patchstack no longer updates plugins, themes or core automatically, and there is no setting to switch it on. Instead, [Patchstack protection](/patchstack-app/site-dashboard/protection/app-protection-overview/) blocks attacks on known vulnerabilities with mitigation rules, without changing your site, so you decide when to update. Protection is included in paid plans and costs $5 / site per month on the Personal plan.
 
 If you want automatic updates, use the ones built into WordPress: on your site's **Plugins** screen, click **Enable auto-updates** next to a plugin.
 
@@ -72,10 +72,10 @@ A list of vulnerabilities reads as a list of things to do, which is wrong when P
 | State | What it means |
 |-------|---------------|
 | **No known vulnerabilities** | Nothing installed matches a vulnerability Patchstack knows about. |
-| **Mitigated** | Every vulnerable component is covered by a [vPatch](/patchstack-app/site-dashboard/protection/app-protection-overview/), and protection is on for this site. Attacks are blocked; there is nothing you need to do right now. |
-| **Not mitigated** | At least one vulnerable component has no virtual patch behind it, or protection is switched off for the site. |
+| **Mitigated** | Every vulnerable component is covered by a [mitigation rule](/patchstack-app/site-dashboard/protection/app-protection-overview/), and protection is on for this site. Attacks are blocked; there is nothing you need to do right now. |
+| **Not mitigated** | At least one vulnerable component has no mitigation rule, or protection is switched off for the site. |
 
-Individual rows say the same thing: a component covered by a virtual patch shows **Mitigated** in place of its patch priority, and its version is no longer shown in red. The priority moves into the tooltip, along with a reminder of what mitigation does and does not do.
+Individual rows say the same thing: a component covered by a mitigation rule shows **Mitigated** in place of its patch priority, and its version is no longer shown in red. The priority moves into the tooltip, along with a reminder of what mitigation does and does not do.
 
-**Mitigated is not fixed.** A virtual patch blocks attempts to exploit the vulnerability. The vulnerable version is still installed, and updating it is still the permanent fix.
+**Mitigated is not fixed.** A mitigation rule blocks attempts to exploit the vulnerability. The vulnerable version is still installed, and updating it is still the permanent fix.
 

@@ -14,7 +14,7 @@ updatedAt: "Thu May 9 2024 07:23:00 GMT+0000 (Coordinated Universal Time)"
 
 **Logs** are synced every 15 minutes (activity and protection logs)
 
-**Firewall rules** (vPatching and Community IP blocklist) are synced every hour
+**Firewall rules** (mitigation rules and Community IP blocklist) are synced every hour
 
 **Software data** is synced twice a day at random times. Also the software data is synced every time when you update, activate, deactivate, delete any plugin/theme in your WordPress admin
 
@@ -29,7 +29,7 @@ The Drupal connector runs its scheduled tasks through Drupal cron. The intervals
 | Task | Typical interval |
 | --- | --- |
 | Firewall log uploads on sites with active protection | About 30 minutes |
-| Virtual patch refresh on sites with active protection | About 3 hours |
+| Mitigation rule refresh on sites with active protection | About 3 hours |
 | Installed software inventory and license checks | About 12 hours |
 | Connection heartbeat | About 1 hour |
 
