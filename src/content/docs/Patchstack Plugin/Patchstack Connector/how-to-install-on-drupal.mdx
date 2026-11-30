@@ -39,6 +39,34 @@ Patchstack Security connects your Drupal site to Patchstack App and reports know
 4. In **Connection Status**, confirm that **API Connection** shows **Connected**. For a site with a protection license, also confirm that **License Status** shows **Active**. Check that Patchstack App lists the connected site.
 </Steps>
 
+
+## CLI installation and activation
+
+Use Composer and Drush from the root of an installed Drupal project. Supply the site's API token in the `PATCHSTACK_API_TOKEN` environment variable through your deployment secrets.
+
+```bash
+composer require 'drupal/patchstack:^1.1' --no-interaction
+drush en patchstack -y
+drush patchstack:status
+```
+
+On first install, the connector reads `PATCHSTACK_API_TOKEN` and attempts to activate the connection. Installation can finish while activation is pending. Confirm that **API Connected** shows **Yes**. On a site with a protection license, also confirm that **License Active** and **Firewall Enabled** show **Yes**.
+
+If Patchstack is already enabled or you need to retry with a valid token, run the activation command. Keep shell tracing disabled when passing the token.
+
+```bash
+drush patchstack:activate "$PATCHSTACK_API_TOKEN"
+drush patchstack:status
+```
+
+If a new install could not activate because of a temporary API error, Drupal cron can retry while the token is available in the cron environment. Use `drush patchstack:sync` to sync once the connection is working.
+
+### Provision the site token through the App API
+
+If you have an [App API key with write access](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key), you can provision a Drupal site without opening the App. Send `POST /monitor/site/add` with your App API key in the `UserToken` header, the site's URL in `urls`, and `cms_id` set to `2` for Drupal. Store `sites[<site URL>].oauth.apikey` from the response as the deployment secret `PATCHSTACK_API_TOKEN`. [App API reference](https://api.patchstack.com/app-api/documentation)
+
+For an existing site, use its saved token. If your App API key can read site credentials, you can also retrieve them with `GET /monitor/site/oauth/{siteid}`. Use the returned `secret` followed by a hyphen and the returned `id` as the site token.
+
 ## Upgrading
 
 Back up your site and database before updating. Update the package and run the database updates in the same maintenance window before resuming cron.
