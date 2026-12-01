@@ -1,7 +1,7 @@
 ---
 title: "Does Patchstack have a free version?"
 
-excerpt: "No, but every plan except Enterprise comes with a 30-day free trial."
+excerpt: "Yes, for WordPress sites. It covers vulnerability monitoring for up to 3 sites."
 hidden: false
 metadata: 
   image: []
@@ -11,21 +11,16 @@ updatedAt: "Tue Dec 01 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 3.1
 ---
-No. Patchstack doesn't have a free plan, but the **Builder** and **Professional** plans come with a **30-day free trial**.
+Yes. Patchstack has a free version for **WordPress** sites.
 
-During the trial you get the full plan with nothing switched off. You need to add a card to start the trial. Billing starts on day 31 unless you cancel before then.
+The free version covers **vulnerability monitoring** for up to **3 sites**. It detects known vulnerabilities in WordPress core, plugins and themes, and notifies you about them. It doesn't include protection, such as mitigation rules and the firewall.
 
-The smallest plan is **Builder**, which costs $9 / month for 1 site or app. See [Pricing plans](/getting-started/pricing-plans/) for what each plan includes.
+### How to get the free version
+The free version is only available through the Patchstack WordPress plugin:
+1. Install the <a href="https://wordpress.org/plugins/patchstack/" target="_blank">Patchstack plugin</a> on your WordPress site and activate it.
+2. Start the registration flow from the plugin itself.
 
-### For WordPress
-Sign up for a trial on the <a href="https://patchstack.com/pricing/" target="_blank">pricing page</a>, then [add your site](/getting-started/adding-your-first-site/) and install the <a href="https://wordpress.org/plugins/patchstack/" target="_blank">Patchstack plugin</a>.
+You can't sign up for the free version from the Patchstack website or from other platforms, such as Drupal or JavaScript apps.
 
-### For Drupal
-Sign up for a trial on the <a href="https://patchstack.com/pricing/" target="_blank">pricing page</a>. Add your site to Patchstack App, and go through <a href="https://docs.patchstack.com/patchstack-plugin/patchstack-connector/how-to-install-on-drupal/" target="_blank">this tutorial</a> to install the Patchstack connector to your Drupal site.
-
-### For JavaScript apps
-Sign up for a trial, then follow [Installing on JavaScript / Node projects](/getting-started/installing-patchstack/installing-on-javascript-node-projects/).
-
-:::note
-Many hosting companies partner with Patchstack. Check your hosting dashboard first, as Patchstack protection may already be included in your hosting plan.
-:::
+### Add protection to your sites
+If you want your sites protected as well as monitored, or need more than 3 sites, choose a paid plan. The **Builder** and **Professional** plans come with a **30-day free trial**, and the smallest plan, Builder, starts at $9 / month. See [Pricing plans](/getting-started/pricing-plans/) for what each plan includes.

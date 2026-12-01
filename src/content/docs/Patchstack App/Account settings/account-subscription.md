@@ -23,7 +23,7 @@ You'll find more information about the plans here: <a href="https://patchstack.c
 If you haven't added the billing information, you will be asked to do it.  
 To enter billing information, choose the plan, after which, you will be taken to the form where you can add your credit card information.
 
-- You can pay with Visa, Mastercard, American Express or Discover. Prices are in USD, and VAT is calculated at checkout.
+- You can pay with PayPal or a credit card (Visa, Mastercard, American Express or Discover). Prices are in USD, and VAT is calculated at checkout.
 - On the Professional plan, choose whether you want to pay monthly or annually. Annual payment gives you a 10% discount.
 
 ![](@images/afa8f40-small-Patchstack_add_credit_card.png)

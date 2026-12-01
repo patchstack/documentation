@@ -12,7 +12,7 @@ sidebar:
 ---
 
 You can set up Patchstack on each of your network sites as easily as you would set it up on regular WordPress sites.
-Keep in mind that each site must be added to the Patchstack App individually and will use one licence on your account. Every subsite of your multisite network will have an individual API key which has to be inserted correctly.
+Keep in mind that each site must be added to the Patchstack App individually and will use one license on your account. Every subsite of your multisite network will have an individual API key which has to be inserted correctly.
 
 Here are the steps to take to install Patchstack on your multisite network.
 

@@ -39,7 +39,7 @@ action against the [Patchstack App API](/api-solutions/app-api/patchstack-app-ap
 On Create it registers the customer's site, stores OAuth credentials, and (if
 enabled) SSH-deploys the Patchstack plugin to the correct WordPress installation.
 Suspend/Unsuspend toggle protection state. Terminate removes the site from
-Patchstack when the service is cancelled. For how the underlying provisioning API
+Patchstack when the service is canceled. For how the underlying provisioning API
 works, see the [Patchstack integration guide](/api-solutions/app-api/patchstack-integration/).
 
 Multi-server support is built around WHMCS's own server management. You configure
@@ -255,7 +255,7 @@ groups in WHMCS. In a test environment you create them to simulate this.
 
 :::note
 The **Server Group** field is only selectable after the product has been saved
-once. If it's greyed out on first creation, save, then re-open Module Settings.
+once. If it's grayed out on first creation, save, then re-open Module Settings.
 :::
 
 ### Test Step 2 — Order cPanel Hosting (WHMCS auto-provisions)

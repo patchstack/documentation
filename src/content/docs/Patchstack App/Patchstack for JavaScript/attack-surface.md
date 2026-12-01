@@ -27,14 +27,14 @@ The analysis uses your project's own TypeScript and reads source only. No source
 
 ## Revisions
 
-Maps are kept as revisions. Uploading an identical map updates the current revision's timestamp; uploading a changed one is stored alongside the previous. The header shows which revision you are reading, the framework and analyser that produced it, when it was first reported, and when it was last seen unchanged.
+Maps are kept as revisions. Uploading an identical map updates the current revision's timestamp; uploading a changed one is stored alongside the previous. The header shows which revision you are reading, the framework and analyzer that produced it, when it was first reported, and when it was last seen unchanged.
 
 ## What the map claims, and what it does not
 
 This is best-effort static analysis. It reports the surface it **detected**, and it is explicit about its own gaps rather than presenting a partial picture as a complete one:
 
-- Links between an input and a sensitive operation are marked **proven** or **unproven**. A proven link is one the analyser traced; an unproven one is a suspicion it could not establish.
-- **Analysis coverage** and **analyser notes** record what could not be modelled — dynamic property access, computed `require`, reflection, and similar patterns that no amount of parsing resolves.
+- Links between an input and a sensitive operation are marked **proven** or **unproven**. A proven link is one the analyzer traced; an unproven one is a suspicion it could not establish.
+- **Analysis coverage** and **analyzer notes** record what could not be modeled — dynamic property access, computed `require`, reflection, and similar patterns that no amount of parsing resolves.
 - A dependency inventory that could not be completed says **"This inventory is incomplete"** rather than quietly reporting fewer dependencies.
 
 That last point is what keeps the [reachability verdicts](/patchstack-app/patchstack-for-javascript/packages/#reachability) honest. "Not imported" is only claimed against an inventory known to be complete; otherwise the verdict is "unknown".
@@ -43,7 +43,7 @@ That last point is what keeps the [reachability verdicts](/patchstack-app/patchs
 
 **Rule readiness** shows how much of the surface is described precisely enough for Patchstack to generate a protection rule aimed at one endpoint, rather than a broad rule applied to the whole app.
 
-**Addressability** is the underlying question: can this entry point be named in a way a rule can match at runtime? An entry point the analyser found but cannot address is still shown — it just cannot be individually protected yet, and the tab says what would settle it.
+**Addressability** is the underlying question: can this entry point be named in a way a rule can match at runtime? An entry point the analyzer found but cannot address is still shown — it just cannot be individually protected yet, and the tab says what would settle it.
 
 ## Rule detections
 

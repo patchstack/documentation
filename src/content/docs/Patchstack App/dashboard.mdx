@@ -24,11 +24,11 @@ To access the main dashboard in Patchstack App, click on **Dashboard** from the 
 Vulnerabilities section shows you a general overview about all the vulnerabilities currently present on each of your WordPress sites. Each vulnerability is counted once, however many of your sites it affects, so the numbers here match the **Detected Vulnerabilities** list further down the page, which shows one row per vulnerability with the number of affected sites on it. The vulnerabilities are divided into three different groups, which indicate the patching priority:
 
 <Steps>
-1. **High patch priority** software versions are expected to be mass-exploited or have already known to be exploited vulnerabilities. It's important to patch those by updating the software to patched versions and/or enabling Patchstack firewall, which applies vPatches automatically.
+1. **High patch priority** software versions are expected to be mass-exploited or have already known to be exploited vulnerabilities. It's important to patch those by updating the software to patched versions and/or enabling Patchstack firewall, which applies RapidMitigate rules automatically.
 
-2. **Medium patch priority** software versions are not expected to be mass-exploited, but could potentially be exploited in more targeted attacks. It's important to patch those by updating the software to patched versions and/or enabling Patchstack firewall, which applies vPatches automatically.
+2. **Medium patch priority** software versions are not expected to be mass-exploited, but could potentially be exploited in more targeted attacks. It's important to patch those by updating the software to patched versions and/or enabling Patchstack firewall, which applies RapidMitigate rules automatically.
 
-3. **Low patch priority** software versions are not expected to be exploited, therefore low patch priority vulnerabilities won't receive a vPatch from Patchstack.
+3. **Low patch priority** software versions are not expected to be exploited, therefore low patch priority vulnerabilities won't receive a RapidMitigate rule from Patchstack.
 </Steps>
 
 
@@ -46,7 +46,7 @@ There are four main filters for vulnerability searching on the dashboard:
 
 3. **Exploited** - filter out the vulnerabilities that are known to be exploited.
 
-4. **Outdated** - show vulnerabilities where a patched release exists, so the installed version is behind the fix. (This filter was previously labelled "Fix available".)
+4. **Outdated** - show vulnerabilities where a patched release exists, so the installed version is behind the fix. (This filter was previously labeled "Fix available".)
 </Steps>
 
 
@@ -82,7 +82,7 @@ There are several icons shown on each vulnerability row. Below is a list of what
   <div>
 
   **Outdated (update available)**  
-  This software has a patched release available — the installed version is behind the fix. It is recommended to update immediately. In vulnerability lists and filters this state is labelled **Outdated**.
+  This software has a patched release available — the installed version is behind the fix. It is recommended to update immediately. In vulnerability lists and filters this state is labeled **Outdated**.
 
   </div>
 </div>
@@ -100,7 +100,7 @@ There are several icons shown on each vulnerability row. Below is a list of what
   <div>
 
   **High patch priority**  
-  Red exclamation mark indicates that this software version is expected to be mass-exploited or has already known to be exploited vulnerability. It is recommended to turn on Patchstack firewall as high patch priority vulnerabilities receive a vPatch from Patchstack. Update this software as soon as possible.
+  Red exclamation mark indicates that this software version is expected to be mass-exploited or has already known to be exploited vulnerability. It is recommended to turn on Patchstack firewall as high patch priority vulnerabilities receive a RapidMitigate rule from Patchstack. Update this software as soon as possible.
 
   </div>
 </div>
@@ -118,7 +118,7 @@ There are several icons shown on each vulnerability row. Below is a list of what
   <div>
 
   **Medium patch priority**  
-  Yellow exclamation mark indicates that this software version is not expected to become mass-exploited, but could potentially be exploited in more targeted attacks. It is recommended to turn on Patchstack firewall as medium patch priority vulnerabilities receive a vPatch from Patchstack. Update this software as soon as possible.
+  Yellow exclamation mark indicates that this software version is not expected to become mass-exploited, but could potentially be exploited in more targeted attacks. It is recommended to turn on Patchstack firewall as medium patch priority vulnerabilities receive a RapidMitigate rule from Patchstack. Update this software as soon as possible.
 
   </div>
 </div>
@@ -136,7 +136,7 @@ There are several icons shown on each vulnerability row. Below is a list of what
   <div>
 
   **Low patch priority**  
-  Gray exclamation mark indicates that this software version is not expected to become exploited. It is important to update this software when possible, although the security risk is very low. Low patch priority vulnerabilities won't receive a vPatch from Patchstack.
+  Gray exclamation mark indicates that this software version is not expected to become exploited. It is important to update this software when possible, although the security risk is very low. Low patch priority vulnerabilities won't receive a RapidMitigate rule from Patchstack.
 
   </div>
 </div>
@@ -175,12 +175,12 @@ By moving the cursor on the graph, you can see the number of attacks by day.
 
 The **Websites** card counts every site on your account once and puts each one in a single status, so the bar and the rows under it always add up to your total number of sites.
 
-- **Protected** — protection is on for the site, and every exploitable vulnerability on it has either been updated away or is covered by a vPatch.
-- **Vulnerable** — the site has an exploitable vulnerability (medium or high patch priority) that no vPatch is holding off yet. Update the affected software to close the gap. Protection can still be active on such a site: the card is telling you there is something protection cannot cover on its own.
+- **Protected** — protection is on for the site, and every exploitable vulnerability on it has either been updated away or is covered by a RapidMitigate rule.
+- **Vulnerable** — the site has an exploitable vulnerability (medium or high patch priority) that no RapidMitigate rule is holding off yet. Update the affected software to close the gap. Protection can still be active on such a site: the card is telling you there is something protection cannot cover on its own.
 - **Unresponsive** — Patchstack has not heard from the site recently, so its vulnerability data cannot be trusted. Check that the Patchstack plugin is installed and connected.
 - **At risk** — nothing exploitable is standing against the site, but protection is not on for it either.
 
-Low patch priority findings do not make a site Vulnerable. They are not expected to be exploited and never receive a vPatch, so they only appear in the Vulnerabilities section.
+Low patch priority findings do not make a site Vulnerable. They are not expected to be exploited and never receive a RapidMitigate rule, so they only appear in the Vulnerabilities section.
 
 Because each site lands in exactly one status, these numbers are not the same as the tabs on the **Sites** page. Those tabs can list one site under several of them at once, so a site that is both unresponsive and vulnerable is counted once here and twice there.
 
@@ -190,9 +190,9 @@ The **Vulnerabilities** card splits every advisory standing against your sites b
 
 - **Highly exploitable** — act on these first.
 - **Exploitable** — worth scheduling.
-- **No to low impact** — not expected to be exploited, and never given a vPatch.
+- **No to low impact** — not expected to be exploited, and never given a RapidMitigate rule.
 
-Under them, **No official fix** counts the advisories whose author has released no patched version. There is nothing to update to, so an update cannot close them — protection can hold them off in the meantime. They are counted in the three rows above as well, which is why they have no colour of their own on the bar.
+Under them, **No official fix** counts the advisories whose author has released no patched version. There is nothing to update to, so an update cannot close them — protection can hold them off in the meantime. They are counted in the three rows above as well, which is why they have no color of their own on the bar.
 
 ## Packages
 

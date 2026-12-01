@@ -16,8 +16,8 @@ To view available plan upgrades, navigate to **Upgrades** in Patchstack App, or 
 
 Patchstack's plan upgrades include:
 
-1. [Additional licences](/patchstack-app/upgrades/volume-upgrade/) - protect more sites and apps than your plan includes (Builder and Professional)
-2. [Seats](/patchstack-app/upgrades/seats/) - grant access to your Patchstack App sites for another user (Professional)
+1. [Additional licenses](/patchstack-app/upgrades/volume-upgrade/) - protect more sites and apps than your plan includes (Builder and Professional)
+2. [Seats](/patchstack-app/upgrades/seats/) - grant access to your Patchstack App sites for another user (Professional and Enterprise)
 3. [Threat Intelligence API](/api-solutions/threat-intelligence-api/overview/) - fetch the latest vulnerability information for plugins, themes and WordPress core (Enterprise)
 
 ![](@images/patchstack-upgrades.png)

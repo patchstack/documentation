@@ -14,23 +14,23 @@ sidebar:
 Patchstack has three pricing plans:
 - [Builder](https://patchstack.com/pricing/) – for solo builders and vibecoders
 - [Professional](https://patchstack.com/pricing/) – for agencies and product teams
-- [Enterprise](https://patchstack.com/pricing/) – for hosts, resellers and large organisations
+- [Enterprise](https://patchstack.com/pricing/) – for hosts, resellers and large organizations
 
 You'll find the full comparison on our [pricing page](https://patchstack.com/pricing/).
 
 **Below you'll find more information about each of Patchstack's pricing plans.**
 
-## What counts as a licence
+## What counts as a license
 
-Every WordPress site and every JavaScript app you protect uses one **licence**. On a WordPress multisite network, each subsite you activate uses its own licence.
+Every WordPress site and every JavaScript app you protect uses one **license**. On a WordPress multisite network, each subsite you activate uses its own license.
 
 ## Builder plan
 
-The Builder plan is for a single site or app. It includes vulnerability detection, <a href="https://patchstack.com/rapidmitigate/" target="_blank">RapidMitigate</a> mitigation rules, the community IP blocklist, WordPress hardening and JavaScript output filtering. Vulnerability alerts are sent by email.
+The Builder plan starts with 1 site or app, and you can extend it with additional licenses up to 25 sites and apps. It includes vulnerability detection, <a href="https://patchstack.com/rapidmitigate/" target="_blank">RapidMitigate</a> mitigation rules, the community IP blocklist, WordPress hardening and JavaScript output filtering. Vulnerability alerts are sent by email.
 
 ### Builder plan pricing
-- $9 / month, including 1 licence
-- Additional licences: $9 / month each
+- $9 / month, including 1 license
+- Additional licenses: $9 / month each, up to 25 licenses in total
 - 1 seat
 - 30-day free trial
 
@@ -45,26 +45,27 @@ The Professional plan is for agencies and product teams that protect many sites.
 - Dashboard access via the [App API](/api-solutions/app-api/patchstack-app-api/)
 
 ### Professional plan pricing
-- $99 / month, including 25 licences
-- Additional licences: $3 / month each
+- $99 / month, including 25 licenses
+- Additional licenses: $3 / month each
+- 3 free seats included
 - Additional seats: $24 / month each
 - 10% discount when you pay annually
 - 30-day free trial
 
 :::tip
-At 11 licences the Builder plan costs the same as Professional ($99). From there, Professional is the better deal.
+At 11 licenses the Builder plan costs the same as Professional ($99). From there, Professional is the better deal.
 :::
 
 ## Enterprise plan
 
-The Enterprise plan is for hosts, resellers and large organisations that attach large volumes of sites or resell security. It includes everything in Professional, plus:
+The Enterprise plan is for hosts, resellers and large organizations that attach large volumes of sites or resell security. It includes everything in Professional, plus:
 - [Threat Intelligence API](/api-solutions/threat-intelligence-api/overview/)
 - SSO (SAML via Okta)
 - Compliance support and a signed Data Processing Agreement (DPA)
 - [Reports whitelabeling](/patchstack-app/reports/reports-whitelabeling/), [Managed by text](/patchstack-app/account-settings/managed-mode/) and the [iframe widget](/api-solutions/app-api/patchstack-iframe/)
 
 ### Enterprise plan pricing
-- Licences and seats: custom
+- Licenses and seats: custom
 - No free trial
 - Custom pricing – <a href="https://patchstack.com/contact/enterprise-grade-vulnerability-mitigation/" target="_blank">talk to our sales team</a> for a quote
 

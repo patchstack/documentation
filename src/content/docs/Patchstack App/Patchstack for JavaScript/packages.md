@@ -29,11 +29,11 @@ If you have uploaded an [attack-surface map](/patchstack-app/patchstack-for-java
 | **Not imported** | The package is absent from a complete inventory of what your app imports. It arrived as somebody else's dependency. |
 | **Unknown** | No map has been uploaded, or the map is too old or too incomplete to answer. |
 
-Read these as a prioritisation order, not a verdict on exploitability.
+Read these as a prioritization order, not a verdict on exploitability.
 
 **"Not imported" is not an all-clear.** It is the only negative verdict here, and it still only says your own code does not import the package — a framework you do use can call it on your behalf. Treat it as "look at this last", not "ignore this".
 
-**"Unknown" is deliberately distinct from "not imported".** Absence is only evidence when the inventory is known to be complete. When Patchstack cannot tell, it says so rather than guessing in your favour.
+**"Unknown" is deliberately distinct from "not imported".** Absence is only evidence when the inventory is known to be complete. When Patchstack cannot tell, it says so rather than guessing in your favor.
 
 One limitation worth knowing: the dependency manifest and the attack-surface map are uploaded separately, and nothing currently ties them to the same build. A verdict is computed against the most recent map Patchstack holds, which may describe an older build than the manifest that produced the finding. Each verdict records which map revision answered it.
 
