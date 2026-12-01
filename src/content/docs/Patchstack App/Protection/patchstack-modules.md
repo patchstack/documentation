@@ -10,13 +10,15 @@ sidebar:
 ---
 ## Introduction
 
-Patchstack modules are modules managed by us and regularly updated to contain the latest vPatch definitions. Below contain the modules which you can enable on your sites with a description about its functionality.
+Patchstack modules are modules managed by us and regularly updated to contain the latest RapidMitigate rule definitions. Below contain the modules which you can enable on your sites with a description about its functionality.
 
-### vPatches
+<a id="vpatches"></a>
 
-This module contains all the vPatches that protect you against plugin, theme and WordPress vulnerabilities for which we generated a vPatch. These vPatches match against specific conditions in the request to ensure a as low as possible false positive rate.
+### RapidMitigate
 
-For example, a vPatch for a plugin vulnerability which allows someone to export all orders due to the plugin not implementing proper authorization checks may contain the following conditions:
+This module contains all the RapidMitigate rules that protect you against plugin, theme and WordPress vulnerabilities for which we generated a RapidMitigate rule. These RapidMitigate rules match against specific conditions in the request to ensure a as low as possible false positive rate.
+
+For example, a RapidMitigate rule for a plugin vulnerability which allows someone to export all orders due to the plugin not implementing proper authorization checks may contain the following conditions:
 
 - If the requesting URL contains /wp-admin/index.php?export_orders=1
 - AND
@@ -26,7 +28,9 @@ For example, a vPatch for a plugin vulnerability which allows someone to export 
 
 This allows us to block specific attacks without it affecting users who still may need to access the ability to export orders.
 
-### Advanced Hardening
+<a id="advanced-hardening"></a>
+
+### Live hardening
 
 This module contains protection rules that protect you against commonly seen attacks that target WordPress sites. Some examples of the protection rules that are part of this module are listed below. All of them are not executed against users who are logged in as administrator.
 

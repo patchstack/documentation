@@ -26,14 +26,14 @@ On the **Protection overview** subpage you can:
 Patchstack firewall consists of three types of protection modules, which can be toggled on and off for any protected site. These protection modules also show the number of your sites are attached to each module.
 Below are the decriptions for all three protection modules:
 
-### vPatching module
+### RapidMitigate module
 
-Receive Patchstack's **vPatches** (<a href="https://patchstack.com/articles/virtual-patching/" target="_blank">virtual patches</a>) to protect you sites against attacks targeted for known dangerous vulnerabilities in your sites. **vPatches** are highly specific and strict firewall rules that prevent vulnerabilities from being exploited without changing any of your code.  
+Receive Patchstack's **RapidMitigate rules** (<a href="https://patchstack.com/articles/virtual-patching/" target="_blank">virtual patches</a>) to protect you sites against attacks targeted for known dangerous vulnerabilities in your sites. **RapidMitigate rules** are highly specific and strict firewall rules that prevent vulnerabilities from being exploited without changing any of your code.  
 <a href="/patchstack-app/protection/patchstack-modules/#vpatches" target="_blank">📖 Read more </a>
 
-### Advanced hardening
+### Live hardening
 
-The **Advanced hardening** module applies additional security mechanics to the WordPress application to block common malicious requests against WordPress sites.  
+The **Live hardening** module applies additional security mechanics to the WordPress application to block common malicious requests against WordPress sites.  
 <a href="/patchstack-app/protection/patchstack-modules/#advanced-hardening" target="_blank">📖 Read more </a>
 
 ### Community IP blocklist
