@@ -15,7 +15,7 @@ Note that this document is made for WordPress sites.
 
 # Integration
 ## Prerequisites
-- Patchstack Developer/Enterprise plan
+- Patchstack Professional/Enterprise plan
 - [Patchstack App API key](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key)
 - [Patchstack App API docs](https://api.patchstack.com/app-api/documentation)
 - Know how to communicate with an API programmatically
@@ -78,7 +78,7 @@ A possible integration can be split into 5 phases:
 
 ## Integration phases
 ### Step 1: Account setup & authentication
-The Patchstack App API requires an API key. Refer to [this](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key) page for more instructions on how to get one. Note that you can only obtain the App API key on the developer or enterprise plan.
+The Patchstack App API requires an API key. Refer to [this](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key) page for more instructions on how to get one. Note that you can only obtain the App API key on the Professional or Enterprise plan.
 
 Once the API key has been acquired, it can be used to communicate with the [Patchstack App API](https://api.patchstack.com/app-api/documentation) by setting the `UserToken` HTTP header to the value of the API key. The root URL of the Patchstack App API is `https://api.patchstack.com/monitor/`.
 

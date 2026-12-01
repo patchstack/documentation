@@ -23,12 +23,13 @@ You'll find more information about the plans here: <a href="https://patchstack.c
 If you haven't added the billing information, you will be asked to do it.  
 To enter billing information, choose the plan, after which, you will be taken to the form where you can add your credit card information.
 
-- You can add either Paypal or a credit card.
-- Choose whether you want to have an annual or monthly pricing plan.
+- You can pay with Visa, Mastercard, American Express or Discover. Prices are in USD, and VAT is calculated at checkout.
+- On the Professional plan, choose whether you want to pay monthly or annually. Annual payment gives you a 10% discount.
 
 ![](@images/afa8f40-small-Patchstack_add_credit_card.png)
 
 ## Upgrading / downgrading your plan
 
-If you have already subscribed to a Developer or Enterprise plan, you can manage your plans from the same page.  
-Just change your pricing plan by selecting one first.
+If you have already subscribed to a plan, you can manage it from the same page.  
+You can switch between the Builder and Professional plans in either direction. Your connected sites and apps stay protected during the switch.  
+To move to the Enterprise plan, <a href="https://patchstack.com/contact/enterprise-grade-vulnerability-mitigation/" target="_blank">talk to our sales team</a>.

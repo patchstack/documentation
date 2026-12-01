@@ -11,7 +11,7 @@ updatedAt: "Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 8.2
 ---
-_Seats upgrade is available for the Developer and Enterprise plan users._  
+_Seats upgrade is available for the Professional and Enterprise plan users._  
 
 To view available plan upgrades, navigate to **Upgrades** in Patchstack App, or click here:
 <a href="https://app.patchstack.com/billing/subscription" target="_blank">https://app.patchstack.com/billing/subscription</a>
@@ -22,8 +22,11 @@ To view available plan upgrades, navigate to **Upgrades** in Patchstack App, or 
 
 Enable this upgrade by clicking on the **Manage** button at the top right corner of this module on the <a href="https://app.patchstack.com/billing/subscription" target="_blank">Upgrades page</a>.
 
-- **Developer** plan comes with 3 free seats included by default. Extra seats can be purchased for **$24 / month** each.
-- **Enterprise** plan includes **unlimited team seats** — there is no seat-invite cap and no per-seat purchase path.
+- **Builder** plan includes 1 seat (the account owner). Extra seats can't be added.
+- **Professional** plan comes with 3 seats included by default. Extra seats can be purchased for **$24 / month** each.
+- **Enterprise** plan has a **custom** number of seats, set in your agreement with our sales team. There is no per-seat purchase path.
+
+External guests don't use a seat. On the Professional and Enterprise plans you can invite unlimited read-only guests, such as your clients, who only see the sites you assign to them.
 
 ![](@images/patchstack-upgrades-seats.png)
 

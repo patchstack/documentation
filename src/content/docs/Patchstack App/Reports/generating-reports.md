@@ -26,7 +26,7 @@ Read more about the **[Snapshot reports](/patchstack-app/reports/snapshot-report
 
 ### Generating a Developer report
 
-_This feature is only for the Developer and Enterprise plan users_
+_This feature is only for the Professional and Enterprise plan users_
 
 1. Go to the **Reports** page in the Patchstack App
 2. Click on the **Site** dropdown and choose your site

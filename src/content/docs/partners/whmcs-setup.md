@@ -71,7 +71,7 @@ admin UI, with the values captured as you go.
 
 :::note
 Assumes WHMCS is already installed and running, and requires a Patchstack
-**Developer** or **Enterprise** subscription (App API access).
+**Professional** or **Enterprise** subscription (App API access).
 :::
 
 ---

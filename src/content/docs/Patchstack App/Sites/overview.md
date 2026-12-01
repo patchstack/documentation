@@ -22,7 +22,7 @@ Let's go through some more important table columns to explain the data shown.
     - Yellow circle: Firewall is currently out of sync, delayed or turned off
     - Red circle: Patchstack plugin is not connected with your site
 2. **Group** column shows what groups that site has been attached to. Attaching your sites to custom groups makes it easier to manage them. For example you could group them by care plan names that you offer.
-3. **Protection** column shows you, which protection modules are activated on the site. If you are on a free plan, you can see a toggle which lets you activate the protection on that site. If you have protection enabled, you'll see such modules:
+3. **Protection** column shows you, which protection modules are activated on the site. If you have protection enabled, you'll see such modules:
     - VP - <a href="/patchstack-app/protection/patchstack-modules/#vpatches" target="_blank">vPatching module</a>
     - AH - <a href="/patchstack-app/protection/patchstack-modules/#advanced-hardening" target="_blank">Advanced hardening module</a>
     - IP - <a href="/patchstack-app/protection/patchstack-modules/#community-ip-blocklist" target="_blank">Community IP blocklist module</a>
@@ -67,7 +67,7 @@ Check [this article](/patchstack-app/sites/site-groups/) for details.
 Most sites carry no label at all. A label appears when there is something about the site worth knowing before you read the rest of its row.
 
 - **Not deployed** — Patchstack has never heard from this app: no build has reported its packages and no visitor's browser has checked in. If you know the app is live, the most likely reason is that the connector was not running in the build that went out — rebuild with `@patchstack/connect` installed and it will report on the next deploy. Only appears on sites built with Patchstack for JavaScript.
-- **Connector deleted** — `@patchstack/connect` reported that it had been removed from the project. Nothing is watching the app's packages any more, and the site keeps using one of your site slots until you delete it here.
+- **Connector deleted** — `@patchstack/connect` reported that it had been removed from the project. Nothing is watching the app's packages any more, and the site keeps using one of your licences until you delete it here.
 - **Not seen on live site** — nothing signalled a removal, but the live page no longer carries Patchstack. This is what a removal done through a prompt looks like: we can see the result without being told. Reinstall the connector, or delete the site to free its slot.
 - **Build** — this site is a build or staging environment of another site, shown indented beneath it.
 - **Shared** — you reach this site through an organisation you are attached to, rather than owning it yourself.

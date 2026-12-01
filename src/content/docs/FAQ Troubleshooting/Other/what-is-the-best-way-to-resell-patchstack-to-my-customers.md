@@ -16,3 +16,5 @@ Patchstack will help you to automate protection, monitor the security, and even 
 <a href="https://patchstack.com/for-agencies/" target="_blank">Check out this page</a>
 OR
 <a href="https://patchstack.com/articles/how-i-started-selling-wordpress-care-plans-to-my-clients/" target="_blank">read an article about how to sell care plans with Patchstack</a>
+
+If you are a host or want to resell Patchstack at scale, the [Enterprise plan](/getting-started/pricing-plans/#enterprise-plan) has custom pricing for large volumes. <a href="https://patchstack.com/patchstack-partners/" target="_blank">Become a reseller</a>.

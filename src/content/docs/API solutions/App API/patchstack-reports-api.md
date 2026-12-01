@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-_Generating reports through the Patchstack App API is available for the Developer and Enterprise plan users_
+_Generating reports through the Patchstack App API is available for the Professional and Enterprise plan users_
 
 You can generate [security reports](/patchstack-app/reports/reports-overview/) and download their PDFs over the [Patchstack App API](/api-solutions/app-api/patchstack-app-api/), for example to send monthly reports to your customers from your own platform.
 
