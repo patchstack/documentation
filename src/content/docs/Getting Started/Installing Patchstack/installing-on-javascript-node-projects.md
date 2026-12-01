@@ -95,7 +95,7 @@ To see what is set up and what is missing at any time, run `npx @patchstack/conn
 
 A site that is not connected to an account is still monitored, but its reports have nowhere to go. Because the site ID is public and connecting is first-come, anyone who loads the page could connect it. Connect it soon after installing.
 
-If you used a claim token, the site is already in your account and there is nothing more to do. An expired or unrecognised token does not break the install: the site is created unconnected and `setup` prints the dashboard link.
+If you used a claim token, the site is already in your account and there is nothing more to do. An expired or unrecognized token does not break the install: the site is created unconnected and `setup` prints the dashboard link.
 
 Otherwise, use any one of these:
 

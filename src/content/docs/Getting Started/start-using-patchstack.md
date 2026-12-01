@@ -34,7 +34,7 @@ Install and sync the Patchstack plugin with your WordPress site(s).\
 To add the first site: 
 1. Navigate to Dashboard
 2. Click on the green **Connect site** button.
-3. Go through the steps shown in the dialogue
+3. Go through the steps shown in the dialog
 4. Install the plugin .zip file to your WordPress site
 
 [Check the more detailed tutorial here](/getting-started/adding-your-first-site)
@@ -86,8 +86,8 @@ Get monthly overviews per site for each site in your account. Schedule them to a
 
 ###  Step #9 — Set up your custom alerts
 
-By default, Patchstack will alert you when we identify and vPatch a vulnerability in your plugins, themes or other software components. However, you can also set up custom alerts for firewall hits, attempted logins, and more.
-On a Developer and Enterprise plan, you can also integrate Slack to send notifications to your Slack channel.
+By default, Patchstack will alert you when we identify and mitigate a vulnerability with RapidMitigate in your plugins, themes or other software components. However, you can also set up custom alerts for firewall hits, attempted logins, and more.
+On the Professional and Enterprise plans, you can also integrate Slack to send notifications to your Slack channel.
 
 [Creating alert triggers tutorial](/patchstack-app/alerts/creating-a-trigger/)
 
@@ -120,11 +120,11 @@ Explore around in this [Help Center](/) or contact our team live via
 
 ### Need more sites
 
-Explore our [Developer plan](https://patchstack.com/pricing) and the [Volume upgrade add-on](/patchstack-app/upgrades/volume-upgrade/).
+Every site or app uses one license. The Professional plan includes 25 licenses, and you can add [more licenses](/patchstack-app/upgrades/volume-upgrade/) for $3 / month each. See [Pricing plans](/getting-started/pricing-plans/) for details.
 If you need any help, let us know via the support chat!
 
 ### Need more seats
 
-Explore the [Seats](/patchstack-app/upgrades/additional-seat/) upgrade.
+The Professional plan includes 3 seats. Explore the [Seats](/patchstack-app/upgrades/seats/) upgrade to add more.
 
 

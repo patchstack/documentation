@@ -15,7 +15,7 @@ Note that this document is made for WordPress sites.
 
 # Integration
 ## Prerequisites
-- Patchstack Developer/Enterprise plan
+- Patchstack Professional/Enterprise plan
 - [Patchstack App API key](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key)
 - [Patchstack App API docs](https://api.patchstack.com/app-api/documentation)
 - Know how to communicate with an API programmatically
@@ -78,7 +78,7 @@ A possible integration can be split into 5 phases:
 
 ## Integration phases
 ### Step 1: Account setup & authentication
-The Patchstack App API requires an API key. Refer to [this](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key) page for more instructions on how to get one. Note that you can only obtain the App API key on the developer or enterprise plan.
+The Patchstack App API requires an API key. Refer to [this](/api-solutions/app-api/patchstack-app-api/#how-to-get-patchstack-app-api-key) page for more instructions on how to get one. Note that you can only obtain the App API key on the Professional or Enterprise plan.
 
 Once the API key has been acquired, it can be used to communicate with the [Patchstack App API](https://api.patchstack.com/app-api/documentation) by setting the `UserToken` HTTP header to the value of the API key. The root URL of the Patchstack App API is `https://api.patchstack.com/monitor/`.
 
@@ -239,7 +239,7 @@ Store the `siteid` and `apikey` for each URL in a datastore on your infrastructu
 :::note[`siteid` and `oauth.id` are independent fields]
 `siteid` identifies the site, `oauth.id` identifies the OAuth credential embedded in the plugin license key. They have always been independent fields with different purposes. Do not assume they are equal — for sites provisioned before 13 May 2026 the two values often coincided as a side-effect of how rows were inserted, but they may differ for any site provisioned since.
 
-If you previously stored `oauth.id` under the assumption it equalled the site identifier, call [`POST /monitor/sites/list/basic`](https://api.patchstack.com/app-api/documentation) to fetch `[{id, url}, …]` for every site on your account, match by URL, and update your stored values to the current `siteid`.
+If you previously stored `oauth.id` under the assumption it equaled the site identifier, call [`POST /monitor/sites/list/basic`](https://api.patchstack.com/app-api/documentation) to fetch `[{id, url}, …]` for every site on your account, match by URL, and update your stored values to the current `siteid`.
 :::
 
 ### Step 3: Plugin deployment
@@ -474,7 +474,7 @@ They are two independent fields with different purposes — do not assume they a
 - **`siteid`** is the canonical Patchstack site identifier. It is what the portal displays and what every per-site API endpoint expects (e.g. `/site/view/{siteid}`, `/site/delete/{siteid}`, `/download/wordpress/{siteid}`). Store this for cross-referencing your records against the Patchstack portal.
 - **`oauth.id`** is the OAuth credential identifier. Its only purpose is to form the plugin license key, which the `/site/add` response already returns pre-formatted as `apikey` (`<oauth.secret>-<oauth.id>`). You never need to read `oauth.id` as a standalone value — just pass `apikey` to the plugin.
 
-For sites provisioned before 13 May 2026, `siteid` and `oauth.id` coincidentally held the same value because of how rows were inserted in our database. They may differ for any site provisioned since. If you previously stored `oauth.id` under the assumption it equalled the site identifier, see the [callout in step 2 of integration](#3-store-in-local-datastore) for how to reconcile your stored values.
+For sites provisioned before 13 May 2026, `siteid` and `oauth.id` coincidentally held the same value because of how rows were inserted in our database. They may differ for any site provisioned since. If you previously stored `oauth.id` under the assumption it equaled the site identifier, see the [callout in step 2 of integration](#3-store-in-local-datastore) for how to reconcile your stored values.
 
 ### How can I reconcile site IDs in my datastore against the Patchstack portal?
 Call [`POST /monitor/sites/list/basic`](https://api.patchstack.com/app-api/documentation) with the same `UserToken` you use for `/site/add`. It returns `[{id, url}, …]` for every site on your account, where `id` is the current `siteid`. Match by URL and update your stored values.

@@ -1,33 +1,35 @@
 ---
-title: "Volume upgrade"
+title: "Additional licenses"
 
-excerpt: "Add-on for connecting more sites"
+excerpt: "Protect more sites and apps than your plan includes"
 hidden: false
 metadata: 
   image: []
   robots: "index"
 createdAt: "Tue May 09 2023 13:02:07 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Wed Jun 28 2023 12:21:53 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 01 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 8.1
 ---
 
-_Volume upgrade is available for the Developer plan users._  
+_Additional licenses are available on the Builder and Professional plans._  
 
-To view available plan upgrades, navigate to **Upgrades** in Patchstack App, or click here:
-<a href="https://app.patchstack.com/billing/subscription" target="_blank">https://app.patchstack.com/billing/subscription</a>
+Every WordPress site and every JavaScript app you protect uses one **license**. When you need more licenses than your plan includes, you pay for each additional license:
 
-Volume upgrade is an addon for the Developer plan users for increasing the number of site slots for your Patchstack account.
+| Plan | Licenses included | Each additional license |
+| :--- | :--- | :--- |
+| Builder | 1 | $9 / month, up to 25 licenses in total |
+| Professional | 25 | $3 / month |
+| Enterprise | Custom | Custom |
 
-- On the Developer plan, you will get +5 extra site slots for $12.50 / month.
+The Builder plan costs the same as Professional ($99 / month) at 11 licenses. If you protect more than 10 sites or apps, switching to Professional on the <a href="https://app.patchstack.com/billing/subscription" target="_blank">Subscription page</a> is usually cheaper.
 
-Go to the <a href="https://app.patchstack.com/billing/subscription" target="_blank">Upgrades page</a> in Patchstack App to activate **Volume upgrade**.
+## Volume upgrade (legacy)
 
-The module shows, how many additional sites you can add in total and how much you currently pay for it per month.
+:::note
+The **Volume upgrade** add-on (5 extra sites for $12.50 / month) is a legacy add-on. It's no longer available to new customers, who use per-license pricing instead.
+:::
 
-To increase your site slots, click on the green plus icon in the module. 
-The price is shown instantaneously.
+If your account already had the Volume upgrade before the pricing change, you can keep using it. To change how many extra sites it adds, go to the <a href="https://app.patchstack.com/billing/subscription" target="_blank">Upgrades page</a> in Patchstack App, click the plus icon in the **Volume upgrade** module, and click **Update**.
 
-Click **Update** to proceed with activating/modifying this add-on.
-
-![](@images/patchstack-upgrades-volume-upgrade.png)
+See [Pricing plans](/getting-started/pricing-plans/) for more details.

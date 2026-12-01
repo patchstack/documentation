@@ -63,7 +63,7 @@ Custom, set per contract. Contact <https://patchstack.com/for-hosts/> if you nee
 | Status | Meaning |
 |---|---|
 | `401 Unauthorized` | Missing or invalid `PSKey` header. |
-| `403 Forbidden` | API key not authorised for the requested endpoint. |
+| `403 Forbidden` | API key not authorized for the requested endpoint. |
 | `404 Not Found` | Unknown product/version or vulnerability id. |
 | `422 Unprocessable Entity` | Invalid request payload (e.g. batch with more than 50 items). |
 | `429 Too Many Requests` | Rate limit exceeded. |

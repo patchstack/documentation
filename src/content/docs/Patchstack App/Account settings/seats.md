@@ -11,7 +11,7 @@ updatedAt: "Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 9.4
 ---
-_Seats and team features are available on the Developer and Enterprise plan users only._  
+_Seats and team features are available on the Professional and Enterprise plan users only._  
 
 To manage your seats and team settings, click on your name on Patchstack App (at the bottom left corner of the screen), then navigate to the **Team** page, or click here: https://app.patchstack.com/team
 
@@ -54,11 +54,11 @@ An invitation will be sent to that email asking to register an account on Patchs
 
 If every seat on your plan is already taken, the invite is refused and the panel tells you why.
 
-- On the **Developer** plan you can buy the seat as part of the invite. The panel states the charge
+- On the **Professional** plan you can buy the seat as part of the invite. The panel states the charge
   before you commit — for example _"Your next monthly additional seat (2→3) charge will be $72."_ —
   and the button reads **Invite additional user for $24/mo**. Confirming adds the seat to your
   subscription and sends the invite together.
-- On plans that do not include seat users, no purchase can lift the refusal. The panel shows
+- On the **Builder** plan, which only includes the owner seat, no purchase can lift the refusal. The panel shows
   **Manage your subscription** instead, which takes you to the Upgrades page to change plan.
 
 Enterprise plans do not hit this refusal, because their seat count comes from the agreement rather than a plan limit. If you need more seats than you agreed, speak to your account contact.

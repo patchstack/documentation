@@ -48,7 +48,7 @@ Standard is limited to **5,000 requests per 24 hours**. Contact <https://patchst
 | Status | Meaning |
 |---|---|
 | `401 Unauthorized` | Missing or invalid `PSKey` header. |
-| `403 Forbidden` | API key not authorised for the requested endpoint. |
+| `403 Forbidden` | API key not authorized for the requested endpoint. |
 | `404 Not Found` | Unknown product/version combination. |
 | `429 Too Many Requests` | Rate limit exceeded. |
 | `500` | Server error — please include the request id in any bug report. |

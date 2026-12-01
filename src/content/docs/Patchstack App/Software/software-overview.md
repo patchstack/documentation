@@ -26,9 +26,9 @@ The **Packages** overview lists every component your sites use — plugins, them
 |--------|---------------|
 | **Type** | Plugin, Theme, WordPress, PHP, npm and so on. |
 | **Package** | The package name. A warning icon next to it carries a note about the package, such as two packages sharing a slug. |
-| **Installs** | How many of your sites have the package. The bar splits those installs three ways: **green** — protected, a virtual patch is blocking the known vulnerability; **grey** — no known issues; **red** — vulnerable and not protected. When some installs are red, the count of them is shown as **N exposed**: those are the ones that need you. |
+| **Installs** | How many of your sites have the package. The bar splits those installs three ways: **green** — protected, a virtual patch is blocking the known vulnerability; **gray** — no known issues; **red** — vulnerable and not protected. When some installs are red, the count of them is shown as **N exposed**: those are the ones that need you. |
 | **Latest version** | The newest version Patchstack knows of. The green part of the bar is the share of your installs already on it; the rest are behind. |
-| **License** | The package's licence. Known for npm packages; WordPress plugins and themes show N/A. |
+| **License** | The package's license. Known for npm packages; WordPress plugins and themes show N/A. |
 | **Repository** | Where the package's source lives — the wordpress.org page for plugins, themes and core, or the repository the npm registry lists. |
 | **VDP** | **Managed** when the product runs a vulnerability disclosure program with Patchstack, linking to its page in the Patchstack database. |
 

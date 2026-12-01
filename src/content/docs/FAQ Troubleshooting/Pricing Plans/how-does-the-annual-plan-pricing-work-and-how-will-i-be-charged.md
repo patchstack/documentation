@@ -1,23 +1,23 @@
 ---
 title: "How does the annual plan pricing work and how will I be charged?"
-excerpt: "Our annual payment pricing works a bit differently from most other services."
+excerpt: "Annual billing on the Professional plan gives you a 10% discount."
 hidden: false
 metadata: 
   image: []
   robots: "index"
 createdAt: "Wed Jul 27 2022 11:54:33 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Wed May 10 2023 12:38:54 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 01 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 3
 ---
 <b>How does it work?</b>  
-Once you start an annual plan with us, you will be charged for the entire amount right away and you will be charged every year for that amount unless you add more sites or activate different upgrades.
+The Professional plan can be paid monthly or annually. Paying annually gives you a **10% discount**. Once you start an annual plan, you are charged for the whole year right away, and then every year for that amount unless you add more licenses or seats.
 
-<b>What if I add more sites to my account?</b>  
-If you add more WordPress sites to your account after you already paid, we will charge you at the end of the day depending on how many sites you added and how many days are left until the next invoice. For example, if you started your plan on January 1st and add 1 site on July 1st, we will charge you 50% of the amount. Once it's January 1st again, you will be charged 100% for all sites and other services you have added to your account.
+<b>What if I add more sites or apps to my account?</b>  
+The Professional plan includes 25 licenses. Every WordPress site and every JavaScript app uses one license. If you go over 25 after you've already paid, each additional license costs $3 / month. You're charged at the end of the day for the extra licenses, based on how many days are left until the next invoice. For example, if you started your plan on January 1st and add 1 extra license on July 1st, we will charge you 50% of the amount. Once it's January 1st again, you will be charged 100% for everything on your account.
 
 <b>What if I remove sites from my account?</b>  
-If you have 3 sites and paid for them and you remove 1 site, you will not receive a refund but instead have 1 open slot that can be used to add another site to your account. If you decide to keep 1 slot open then the next invoice will only charge you for 2 sites and the open slot will be removed.
+If you remove a site or app, you won't receive a refund. Instead, the license stays open, and you can use it to add another site or app. If the license is still open at your next invoice, it's no longer charged.
 
-<b>What if I turn on/turn off upgrades or add more seats?</b>  
-If you turn on upgrades such as the **volume upgrade** and **additional seat upgrade** to your account, you will be charged right away for these upgrades and at the end of the day for team members for the outstanding amount depending on how many days are left until the next invoice, as described above. Because upgrades are dynamic services, they are paid monthly, even if you are on an annual plan.
+<b>What if I add more seats?</b>  
+The Professional plan includes 3 seats. Additional seats cost $24 / month each. Additional licenses and seats are billed monthly, even if you're on an annual plan.

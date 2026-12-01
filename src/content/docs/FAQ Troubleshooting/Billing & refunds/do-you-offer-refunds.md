@@ -6,12 +6,16 @@ metadata:
   image: []
   robots: "index"
 createdAt: "Wed Jul 27 2022 11:40:50 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Fri May 12 2023 10:10:12 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 01 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 1.1
 slug: "faq-troubleshooting/billing-refunds/do-you-offer-refunds"
 ---
-Patchstack offers refunds within 30 days of the first payment.
+Yes. The Builder and Professional plans come with a **60-day money-back guarantee**.
 
-To request a refund, please open the new chat in our support channel. 
+To request a refund, please open a new chat in our support channel.
 After your refund request, we will check your account and let you know about the process of refunding.
+
+:::tip
+The Builder and Professional plans also come with a 30-day free trial. If you cancel before the trial ends, you aren't charged at all.
+:::

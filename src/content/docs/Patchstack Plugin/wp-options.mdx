@@ -131,12 +131,12 @@ These values are managed by the plugin or API. Do not edit credentials, rule dat
 | --- | --- | --- | --- |
 | `hits_last_30` | array | `[]` | Cached attack counts for the last 30 days. |
 | `hits_all_time` | integer | `0` | All-time attack counter. |
-| `non_vpatches_present` | integer or string | `"?"` | Number of non-vPatch rules, or `?` until known. |
-| `vpatches_present` | integer or string | `"?"` | Number of vPatches, or `?` until known. |
+| `non_vpatches_present` | integer or string | `"?"` | Number of non-RapidMitigate rules, or `?` until known. |
+| `vpatches_present` | integer or string | `"?"` | Number of RapidMitigate rules, or `?` until known. |
 | `fixes_present` | integer or string | `"?"` | Vulnerabilities with an available update, or `?` until known. |
 | `vulns_present` | integer or string | `"?"` | Known vulnerability count, or `?` until known. |
 | `auto_update` | array | `[]` | Legacy automatic-update selections, such as `plugin`, `theme`, `core` and `vulnerable`. Network-scoped on multisite; the App can turn existing selections off. |
-| `firewall_rules_v3` | JSON string | `"[]"` | Current vPatch rules. |
+| `firewall_rules_v3` | JSON string | `"[]"` | Current RapidMitigate rules. |
 | `firewall_rules_v3_ap` | JSON string | `"[]"` | Auto-prepend rules. |
 | `whitelist_rules_v3` | JSON string | `"[]"` | Current firewall whitelist rules. |
 | `firewall_rules` | JSON string | `""` | Legacy firewall rules. |
@@ -206,7 +206,7 @@ Updating the plugin or refreshing unchanged API rules does not, by itself, rewri
 
 ## Legacy automatic updates
 
-Patchstack App no longer offers a switch to enable automatic updates. Existing `auto_update` selections can still run until disabled. The plugin respects WordPress's global automatic-update policy; vulnerable-only updates retain failed work for retry. See [Packages](/patchstack-app/site-dashboard/site-software/#automatic-updates).
+Patchstack App no longer offers a switch to enable automatic updates. Existing `auto_update` selections can still run until disabled. The plugin respects WordPress's global automatic-update policy; vulnerable-only updates retain failed work for retry. See [Packages](/patchstack-app/site-dashboard/site-software/).
 
 ## Minimal mode
 

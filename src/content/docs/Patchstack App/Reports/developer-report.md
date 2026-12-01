@@ -8,7 +8,7 @@ updatedAt: "Thu Nov 23 2023 12:53:02 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 6.5
 ---
-_The Developer report feature is available for the Developer and Enterprise plan users._  
+_The Developer report feature is available for the Professional and Enterprise plan users._  
 
 To generate a Developer report, navigate to **Reports** page in Patchstack App, or click here:
 [https://app.patchstack.com/reports/](https://app.patchstack.com/reports/)
@@ -25,6 +25,6 @@ To generate a Developer report, navigate to **Reports** page in Patchstack App, 
 - Software overview - shows which plugins and themes are currently present on the website and what is the status of each component
 - Shows the total number of attacks blocked during the period
 - Shows the top 3 threat types and top 3 attacking origin countries
-- Shows which attacks were blocked by vPatches, basic firewall rules, and custom firewall rules
+- Shows which attacks were blocked by RapidMitigate rules, basic firewall rules, and custom firewall rules
 
 [Download an example of the Developer report here!](https://s3.us-east-2.amazonaws.com/patchstack.com/patchstack_developer_report.pdf)

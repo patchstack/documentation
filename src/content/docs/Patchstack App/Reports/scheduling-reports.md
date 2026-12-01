@@ -11,7 +11,7 @@ updatedAt: "Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 6.2
 ---
-_Reports scheduling is a feature for the Developer and Enterprise plan users._
+_Reports scheduling is a feature for the Professional and Enterprise plan users._
 
 To view the scheduled security reports or schedule new reports, navigate to  
 **Reports** > **Scheduled reports** in Patchstack App, or click here: [https://app.patchstack.com/reports/scheduled](https://app.patchstack.com/reports/scheduled)
