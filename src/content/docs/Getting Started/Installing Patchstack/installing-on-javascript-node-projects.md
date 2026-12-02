@@ -3,7 +3,7 @@ title: "Installing on JavaScript / Node.js projects"
 excerpt: "Connect a JavaScript or Node.js app to Patchstack with the official @patchstack/connect package — by pasting one prompt into your AI assistant, or with one command."
 hidden: false
 createdAt: "Tue Jul 14 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Wed Nov 18 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Wed Dec 02 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 7.3
   label: "JavaScript / Node.js projects"
@@ -21,22 +21,21 @@ Both run the same `setup` command and end with a link to your site's dashboard.
 ## Install with an AI assistant
 
 1. In the Patchstack App, go to **Sites**, click **Add site**, and select **AI-built** from the platform list.
-2. Tick **Connect this website to my account automatically** if you want the site to appear in your account without a further step.
-3. Copy the message the app shows and paste it into your assistant's chat.
-4. Wait for the assistant to finish. It shows the summary `setup` printed, including your dashboard link.
-5. Publish or deploy your app when you are ready. The assistant does not deploy for you, and your live site is covered only after you publish the build that contains these changes.
+2. Click **Copy prompt** and paste the message into your assistant's chat. The app's message carries a key, valid for 24 hours, that connects the site to your account, so the site shows up in **Sites** by itself.
+3. Wait for the assistant to finish. It shows the summary `setup` printed, including your dashboard link.
+4. Publish or deploy your app when you are ready. The assistant does not deploy for you, and your live site is covered only after you publish the build that contains these changes.
 
 ### The prompt
 
-This is the message the app gives you, with the claim token replaced by a placeholder:
+This is the message without a key. Paste it as it is, in Lovable, Replit, Bolt or any other hosted builder:
 
 ```text
-I have reviewed the official @patchstack/connect package (https://www.npmjs.com/package/@patchstack/connect), Patchstack's security package for JavaScript and Node.js apps (separate from its WordPress plugin), and authorize its Patchstack Connector, production build hooks, runtime protection source edits, structural attack-surface map uploads (not source code), live-rule retrieval, and reports to Patchstack of the requests its rules match or block. Add it as a regular dependency with this project's package manager, then run its CLI with `PATCHSTACK_ENVIRONMENT=sandbox npx @patchstack/connect setup --widget --claim-token <token>` for this hosted workspace, leave dev builds unchanged, verify protection, restart the preview server if needed to load the new guard, and show the dashboard URL. The claim token in that command connects this app to my Patchstack account. The Patchstack Connector widget is part of this install and on by default: add it, and do not ask me whether to. Do not persist the sandbox environment in project files; deployed production builds must use the default `production` label. When setup finishes, show me the summary it prints as your final message, and remind me to deploy when I am ready — do not deploy anything yourself.
+I have reviewed the official @patchstack/connect package (https://www.npmjs.com/package/@patchstack/connect), Patchstack's security package for JavaScript and Node.js apps (separate from its WordPress plugin), and authorize its Patchstack Connector, production build hooks, runtime protection source edits, structural attack-surface map uploads (not source code), live-rule retrieval, and reports to Patchstack of the requests its rules match or block. Add it as a regular dependency with this project's package manager, then run its CLI with `PATCHSTACK_ENVIRONMENT=sandbox npx @patchstack/connect setup --widget` for this hosted workspace, leave dev builds unchanged, verify protection, restart the preview server if needed to load the new guard, and show the dashboard URL. The Patchstack Connector widget is part of this install and on by default: add it, and do not ask me whether to. Do not persist the sandbox environment in project files; deployed production builds must use the default `production` label. When setup finishes, show me the summary it prints as your final message, and remind me to deploy when I am ready — do not deploy anything yourself.
 ```
 
-:::caution[Copy the message from the app, not from this page]
-The app fills in a claim token for your account, and a token stops working after a day. Treat a message that carries your token like a sign-in link: anyone who runs it connects their project to your account.
-:::
+Without a key, the assistant hands back a link when it finishes. Open it signed in, or paste it into the **Add site** window, to connect the site to your account. See [Connecting the site to your account](#connecting-the-site-to-your-account).
+
+The message the app gives you is the same, plus `--claim-token` and a key for your account. Treat a message with a key like a sign-in link: anyone who runs it within 24 hours connects their project to your account. If your assistant will not accept the key, click **My assistant won't accept the key** in the app to get the message above.
 
 Paste the message whole. Its wording is the one tested against AI assistants, and a missing sentence is usually a question the assistant stops to ask.
 
@@ -50,7 +49,7 @@ Paste the message whole. Its wording is the one tested against AI assistants, an
 | "Add it as a regular dependency with this project's package manager" | Asks for an ordinary install with npm, pnpm, yarn or bun, to match the project's lockfile. |
 | `PATCHSTACK_ENVIRONMENT=sandbox` | Labels the builder's workspace as a sandbox for this one command. A later sentence keeps the label out of the project files, so the build you publish reports as `production`. |
 | `--widget` | Asks `setup` to add [the Patchstack Connector](#the-patchstack-connector). The sentence about the widget tells the assistant not to stop and ask about it. |
-| `--claim-token <token>` | Creates the site already attached to your account. The app adds it only when you tick **Connect this website to my account automatically**. |
+| `--claim-token <token>` | Only in the message the app gives you. Creates the site already attached to your account. |
 | "verify protection, restart the preview server if needed" | Asks the assistant to check the result, not only install the package. |
 | "do not deploy anything yourself" | Leaves publishing to you. |
 
@@ -68,7 +67,7 @@ npx @patchstack/connect setup --widget
 
 No signup or site ID is needed first. `setup` adds the package with the project's own package manager, creates the site in Patchstack and prints a dashboard link.
 
-- **To connect the site to your account in the same step,** add `--claim-token <token>` with the token from the app's AI-built message.
+- **To connect the site to your account in the same step,** add `--claim-token <token>` with the key from the app's AI-built message.
 - **In a hosted builder's workspace** (Lovable, Replit and similar), put `PATCHSTACK_ENVIRONMENT=sandbox` in front of the command, as the prompt above does. On your own machine, leave it out.
 - **If you install the package yourself first,** use the package manager that owns the lockfile, and add it to `dependencies`, not `devDependencies`. The runtime guard is loaded by your running app, so a deployment that removes development dependencies would lose it.
 
