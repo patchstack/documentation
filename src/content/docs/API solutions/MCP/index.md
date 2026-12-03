@@ -11,41 +11,29 @@ head:
       content: noindex
 ---
 
-_The Patchstack MCP server is in early access. It only works for accounts that Patchstack has enabled._
-
 The Patchstack MCP server lets an AI app look up vulnerabilities and read your Patchstack account. You ask in plain language, for example "Is this plugin version vulnerable?" or "Which of my sites have vulnerabilities?". The app calls the server and answers from Patchstack data.
 
 You can use any app that supports remote MCP servers. This page shows Claude Code.
 
 ## Get access
 
-Early access is switched on per account. If it is not on for yours, connecting fails with a "not enabled for this account" message. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to ask for access.
+The Patchstack MCP server is in early access. If it is not on for your account, connecting fails with a "not enabled for this account" message.
+
+:::note
+Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to ask for access.
+:::
 
 ## Connect Claude Code
 
-The server address is:
+Run:
 
+```bash
+claude mcp add --transport http patchstack https://api.patchstack.com/mcp
 ```
-https://api.patchstack.com/mcp
-```
 
-1. Add the server:
+Then run `/mcp` in Claude Code, select **patchstack** and sign in to Patchstack in your browser.
 
-   ```bash
-   claude mcp add --transport http patchstack https://api.patchstack.com/mcp
-   ```
-
-   Add `--scope user` to use it in all your projects. Without it, the server is only available in the current project.
-
-2. Start Claude Code and run `/mcp`.
-3. Select **patchstack** and follow the sign-in steps in your browser.
-4. Sign in to Patchstack if asked, then approve the connection.
-
-Claude Code keeps the connection and renews it for you. You can also copy the command and server address from [Settings > Integrations](https://app.patchstack.com/settings/integrations) in the Patchstack app, in the **MCP server** section. The section only shows for accounts with early access.
-
-To check the connection, run `claude mcp list`. To remove the server, run `claude mcp logout patchstack` and then `claude mcp remove patchstack`.
-
-Other apps work the same way: add the server address, then sign in to Patchstack when the app asks. Steps differ by app, so see its own documentation.
+To use another app, add `https://api.patchstack.com/mcp` as a remote MCP server and sign in when the app asks.
 
 ## Access and permissions
 
