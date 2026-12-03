@@ -136,3 +136,7 @@ header button {
 .main-frame {
 	margin-bottom: 30px;
 }
+
+.sl-markdown-content td:first-child code {
+	white-space: nowrap;
+}

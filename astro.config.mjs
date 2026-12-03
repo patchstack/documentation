@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, passthroughImageService } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import starlightLlmsTxt from 'starlight-llms-txt'
 import starlightOpenAPI, { createOpenAPISidebarGroup } from 'starlight-openapi'
 import Converter from 'openapi-to-postmanv2'
@@ -76,6 +77,32 @@ function postmanFromOpenAPI() {
 		},
 	};
 }
+// Removed at MCP launch: strips the unlisted MCP page from llms-full.txt, which
+// starlight-llms-txt's `exclude` option does not cover.
+function stripMcpFromLlmsFull() {
+	return {
+		name: 'strip-mcp-from-llms-full',
+		hooks: {
+			'astro:build:done': async ({ dir }) => {
+				const file = fileURLToPath(new URL('llms-full.txt', dir));
+				let text;
+				try {
+					text = await readFile(file, 'utf8');
+				} catch (error) {
+					if (error.code !== 'ENOENT') throw error;
+					return; // No llms-full.txt, so nothing to strip.
+				}
+				const sections = text.split('\n\n# ');
+				const kept = sections.filter((section) => !section.startsWith('Patchstack MCP server\n'));
+				if (kept.length === sections.length) {
+					throw new Error('strip-mcp-from-llms-full: the MCP section was not found in llms-full.txt, so the unlisted page may be published. Check the page title and this hook.');
+				}
+				await writeFile(file, kept.join('\n\n# '));
+			},
+		},
+	};
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: site,
@@ -89,9 +116,13 @@ export default defineConfig({
 	},
 	integrations: [
 		postmanFromOpenAPI(),
+		// Removed at MCP launch: keeps the unlisted MCP page out of the sitemap.
+		sitemap({ filter: (page) => !page.includes('/api-solutions/mcp/') }),
+		stripMcpFromLlmsFull(),
 		starlight({
 			plugins: [
-				starlightLlmsTxt(),
+				// Removed at MCP launch: keeps the unlisted MCP page out of llms-small.txt.
+				starlightLlmsTxt({ exclude: ['api-solutions/mcp', 'api-solutions/mcp/**'] }),
 				starlightOpenAPI([
 					{
 						base: 'api-reference/threat-intelligence-standard',
