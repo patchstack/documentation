@@ -1,7 +1,8 @@
 import { OGImageRoute } from 'astro-og-canvas';
 import { getCollection } from 'astro:content';
 
-const collectionEntries = await getCollection('docs');
+// Removed at MCP launch: no social image for the unlisted MCP page.
+const collectionEntries = (await getCollection('docs')).filter(({ id }) => !id.startsWith('api-solutions/mcp'));
 collectionEntries.push({ slug: 'index', data: { title: 'Patchstack Documentation' } });
 
 const pages = Object.fromEntries(collectionEntries.map(({ slug, data }) => [slug, data]));

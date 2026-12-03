@@ -85,9 +85,18 @@ function stripMcpFromLlmsFull() {
 		hooks: {
 			'astro:build:done': async ({ dir }) => {
 				const file = fileURLToPath(new URL('llms-full.txt', dir));
-				const text = await readFile(file, 'utf8');
+				let text;
+				try {
+					text = await readFile(file, 'utf8');
+				} catch (error) {
+					if (error.code !== 'ENOENT') throw error;
+					return; // No llms-full.txt, so nothing to strip.
+				}
 				const sections = text.split('\n\n# ');
 				const kept = sections.filter((section) => !section.startsWith('Patchstack MCP server\n'));
+				if (kept.length === sections.length) {
+					throw new Error('strip-mcp-from-llms-full: the MCP section was not found in llms-full.txt, so the unlisted page may be published. Check the page title and this hook.');
+				}
 				await writeFile(file, kept.join('\n\n# '));
 			},
 		},
