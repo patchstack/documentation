@@ -13,7 +13,7 @@ head:
 
 The Patchstack MCP server lets an AI app look up vulnerabilities and read your Patchstack account. You ask in plain language, for example "Is this plugin version vulnerable?" or "Which of my sites have vulnerabilities?". The app calls the server and answers from Patchstack data.
 
-You can use any app that supports remote MCP servers. This page shows Claude Code.
+You can use any app that supports remote MCP servers.
 
 ## Get access
 
