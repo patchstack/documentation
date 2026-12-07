@@ -90,13 +90,14 @@ The visitor-facing **Report a vulnerability** button does not appear until the s
 
 5. **Check the widget was not disabled.** `"widget": false` in `.patchstackrc.json` turns off all widget management, and the next `scan` will not re-add the tag.
 
-6. **Check the browser console for a Content Security Policy error.** If your site sends its own `Content-Security-Policy` header, the browser blocks the widget unless the policy allows it, and nothing on the page says so. `setup` still reports the widget as added, because the tag is in the HTML. The widget needs three entries:
+6. **Check the browser console for a Content Security Policy error.** If your site sends its own `Content-Security-Policy` header, the browser blocks the widget unless the policy allows it, and nothing on the page says so. `setup --widget` warns about a policy it finds in your project (helmet, a CSP `<meta>` tag, or a header config such as `next.config.js` or `vercel.json`) and prints the entries to add. A policy set somewhere else, such as a reverse proxy, is not found. The widget needs two entries:
 
    | Directive | Add | Why |
    |---|---|---|
    | `script-src` | `https://cdn.patchstack.com` | Loads the widget script. |
    | `connect-src` | `https://api.patchstack.com` | Lets the widget talk to Patchstack. |
-   | `style-src` | `'unsafe-inline'` | The widget adds its styles as a `<style>` element. |
+
+   Add them next to the sources already there. If the policy has no `connect-src` yet, add `'self'` too (`connect-src 'self' https://api.patchstack.com`), or your app's own requests are blocked. The widget does not need `'unsafe-inline'` in `style-src`.
 
    A content blocker has the same effect as a missing entry. Both show up as an error in the console on the live page.
 
