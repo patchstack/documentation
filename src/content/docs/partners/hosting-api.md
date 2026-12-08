@@ -81,9 +81,12 @@ JSON response example can be found below.
    "blocked_attacks": 367,
    "expires_at": "2025-01-01 11:11:11",
    "class": "premium", // Can be free or premium,
-   "renew_freq": "monthly" // Can be monthly or annually
+   "renew_freq": "monthly", // Can be monthly or annually
+   "trial_used": false // true if the account has already had a free trial
 }
 ```
+
+trial_used → true when this Patchstack account has had a free trial of any paid plan before. A returning account gets a 3-day trial instead of 30 days. It is tied to the account (its email), not to a domain: an account with 20 sites gets one trial, and a new email starts with `false`. Trial history starts on 25 November 2026. Accounts on a paid plan that day, including ones you set to premium, were counted as having had a trial and show `true`. Accounts that left a paid plan before that day show `false`.
 
 #### POST /user/{userid}/edit
 
@@ -156,7 +159,8 @@ JSON response example can be found below.
         "class": "premium", // Can be free or premium,
         "renew_freq": "monthly", // Can be monthly or annually,
         "addon_mr": "false", // Malware removal guarantee addon
-        "addon_wl": "false" // Whitelabel reporting addon
+        "addon_wl": "false", // Whitelabel reporting addon
+        "trial_used": false // true if the account has already had a free trial, see POST /user/search
     },
     "sites": [
         {
