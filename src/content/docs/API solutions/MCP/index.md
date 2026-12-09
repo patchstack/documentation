@@ -39,14 +39,18 @@ To use another app, add `https://api.patchstack.com/mcp` as a remote MCP server 
 
 The connection acts as you. It sees the sites your Patchstack user can see, and nothing else.
 
-When you approve a connection, the app asks for one of two permissions:
+When you sign in, Patchstack shows what the app is asking to do. Every app can:
 
-| Permission | What it allows |
-|---|---|
-| `mcp:read` | Look up vulnerabilities and read your sites. |
-| `mcp:write` | Everything in `mcp:read`, plus adding sites. |
+- Look up and search Patchstack vulnerability data.
+- Check your project's packages for known vulnerabilities.
+- See the sites in your account, their status and the vulnerabilities found on them.
 
-If an app names neither permission, it gets both. With read-only permission, tools that add sites are refused.
+If the app asks for write access, it can also:
+
+- Add new sites to your account.
+- Connect WordPress sites to Patchstack.
+
+Without write access, it cannot add or connect sites.
 
 ### Disconnect an app
 
@@ -101,13 +105,9 @@ Site tools accept a site URL or a site ID. The app only adds a site when you ask
 |---|---|
 | Requests | 120 per minute for your account, across all connected apps. |
 | Products in one `patchstack_batch_check` | 50. Up to 100 plugins and 100 themes from `wp` lists. |
-| Dependencies in one call | 5,000. |
-| File content in one call | 1,000,000 characters. |
-| Sites per page in `patchstack_list_user_websites` | 100 by default, up to 1,000. |
-| Entries from `patchstack_get_latest` | 20 by default, up to 100. |
 | Vulnerabilities from `patchstack_get_site_vulnerabilities` | 100. The result says when the list is cut short. |
 
-Access tokens last one hour and Claude Code renews them. If renewing fails, sign in again.
+If you are signed out, sign in again.
 
 Adding sites follows the same rules as adding them in the Patchstack app, including your plan's site limit and your role on the account.
 
@@ -135,9 +135,7 @@ The message reads "MCP server allows 120 requests per minute." Wait a minute and
 
 ### Only some of my sites show up
 
-`patchstack_list_user_websites` returns one page of sites. The result has a `next_cursor` value. If it is not empty, more sites follow, and the app has to ask for the next page with that value. If the app stops after the first page, ask it to continue until the cursor is empty. The result also shows `total_sites`, so you can compare it with the number returned.
-
-If the app reports "The cursor is not valid", ask it to start from the first page again.
+Ask the app to list all your sites. It may have stopped after the first page.
 
 ### The site vulnerability list looks short
 
