@@ -52,6 +52,8 @@ If an app names neither permission, it gets both. With read-only permission, too
 
 Open [Settings > Integrations](https://app.patchstack.com/settings/integrations) in the Patchstack app. In the **MCP server** section, under **Connected apps**, select **Disconnect** next to the app. It loses access. To connect it again, sign in again.
 
+Changing or resetting your Patchstack password disconnects every app. Sign in again in each one.
+
 ## Tools
 
 Your AI app picks the tool that fits your question. You do not call them yourself.
@@ -121,7 +123,7 @@ Early access is not on for your account. Contact Patchstack support at [support@
 
 ### "Token has expired" or "Invalid token"
 
-The connection expired or was disconnected. In Claude Code, run `/mcp`, select **patchstack** and sign in again. If you disconnected the app in Patchstack, you must sign in again too. On sign-in you can also see "Refresh token is invalid or expired", which means the same.
+The connection expired or was disconnected. In Claude Code, run `/mcp`, select **patchstack** and sign in again. If you disconnected the app in Patchstack, or changed or reset your Patchstack password, you must sign in again too. On sign-in you can also see "Refresh token is invalid or expired", which means the same.
 
 ### "Authentication required"
 
