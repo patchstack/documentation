@@ -93,7 +93,7 @@ These tools check the dependencies of a code project. They only check what you s
 | `patchstack_complete_check` | Finds a site by URL and suggests next steps for checking the project. It never adds the site. | Reads |
 | `patchstack_get_site_status` | Shows whether a site is connected, when it last synced, whether protection is on, and how many components are vulnerable or outdated. | Reads |
 | `patchstack_get_site_vulnerabilities` | Lists the vulnerabilities Patchstack found on a site. The site must be connected. | Reads |
-| `patchstack_save_config` | Returns the content of a `patchstack.json` file that holds a site ID, so a later session knows which site the project is. | Reads |
+| `patchstack_get_config_file` | Returns the content of a `patchstack.json` file that holds a site ID, so a later session knows which site the project is. | Reads |
 | `patchstack_add_site` | Adds one or more sites to your account. | Changes |
 | `patchstack_connect_wp_site` | Adds a WordPress site if needed, and gives you the command that installs the Patchstack plugin and a link to the license key. | Changes |
 
