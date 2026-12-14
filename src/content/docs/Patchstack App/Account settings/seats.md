@@ -7,7 +7,7 @@ metadata:
   image: []
   robots: "index"
 createdAt: "Mon Jul 25 2022 09:21:53 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Mon Dec 14 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 9.4
 ---
@@ -25,7 +25,7 @@ On the **Enterprise** plan the number of seats is **custom** — it is whatever 
 Every seat user you add has one of the following roles.
 
 1. **Owner** — Full control of all sites and users. Only one owner can exist.
-2. **Admin** — Full control of sites and lower-level users. Cannot alter the owner or other admins.
+2. **Admin** — Full control of sites and lower-level users: can invite, edit and remove Managers and Operators, and share sites with them. Cannot alter the owner or other admins, and cannot invite or grant the Admin role. Admins open the **Team** page from the **Seats** tab in Settings.
 3. **Manager** — Full control of all sites. Cannot modify users.
 4. **Operator** — Editing access only to sites assigned to them. Cannot modify users, cannot delete sites, and cannot add new sites.
 5. **Customer** — A new Patchstack account that your invitation creates, so the person you invite must **not already have a Patchstack account**. It inherits your subscription type, and it is not part of your own account where permissions are concerned. The Customer owns and manages their own site(s). Sites you **assign** to a Customer are view-only for them. Customers cannot add sites on your plan.
