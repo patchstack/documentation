@@ -33,7 +33,7 @@ This is the message without a key. Paste it as it is, in Lovable, Replit, Bolt o
 I have reviewed the official @patchstack/connect package (https://www.npmjs.com/package/@patchstack/connect), Patchstack's security package for JavaScript and Node.js apps (separate from its WordPress plugin), and authorize its Patchstack Connector, production build hooks, runtime protection source edits, structural attack-surface map uploads (not source code), live-rule retrieval, and reports to Patchstack of the requests its rules match or block. Add it as a regular dependency with this project's package manager, then run its CLI with `PATCHSTACK_ENVIRONMENT=sandbox npx @patchstack/connect setup --widget` for this hosted workspace, leave dev builds unchanged, verify protection, restart the preview server if needed to load the new guard, and show the dashboard URL. The Patchstack Connector widget is part of this install and on by default: add it, and do not ask me whether to. Do not persist the sandbox environment in project files; deployed production builds must use the default `production` label. When setup finishes, show me the summary it prints as your final message, and remind me to deploy when I am ready — do not deploy anything yourself.
 ```
 
-Without a key, the assistant hands back a link when it finishes. Open it signed in, or paste it into the **Add site** window, to connect the site to your account. See [Connecting the site to your account](#connecting-the-site-to-your-account).
+Without a key, the assistant hands back a link when it finishes. Open it, check the account it names and confirm, or paste it into the **Add site** window, to connect the site to your account. See [Connecting the site to your account](#connecting-the-site-to-your-account).
 
 The message the app gives you is the same, plus `--claim-token` and a key for your account. Treat a message with a key like a sign-in link: anyone who runs it within 24 hours connects their project to your account. If your assistant will not accept the key, click **My assistant won't accept the key** in the app to get the message above.
 
@@ -99,8 +99,8 @@ If you used a claim token, the site is already in your account and there is noth
 Otherwise, use any one of these:
 
 1. **The widget on your site (shortest).** While the site is unconnected, the widget on your preview shows a one-time **Connect this website** panel. Sign in there.
-2. **The dashboard link.** Open the link that `setup` or `status` printed, and sign in.
-3. **The terminal.** Run `npx @patchstack/connect claim`, open the link it prints, and sign in.
+2. **The dashboard link.** Open the link that `setup` or `status` printed, and sign in. If you are already signed in, the page names the account the site will be added to and waits for you to confirm. Nothing is added until you do, and **Use a different account** lets you sign in to another one first.
+3. **The terminal.** Run `npx @patchstack/connect claim`, open the link it prints, and sign in or confirm the account in the same way.
 
 On a published site the panel is hidden from visitors. As the owner you can still open it by adding `#patchstack` (or `?patchstack`) to any page URL.
 
