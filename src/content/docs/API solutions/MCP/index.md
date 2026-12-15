@@ -25,7 +25,7 @@ Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack
 
 ## Setup
 
-Every app connects the same way. You add the server address below, then sign in to Patchstack in your browser and approve the request.
+Every app connects the same way: add the server URL, then sign in to Patchstack in your browser and approve the request. Use the copy button to copy the URL.
 
 ```text
 https://api.patchstack.com/mcp
@@ -70,6 +70,15 @@ Custom MCP servers work in ChatGPT on the web.
 6. In a new chat, type `@` and select Patchstack.
 
 In Business, Enterprise and Edu workspaces, an admin must allow **Create plugins with MCPs** in the workspace settings. In Business workspaces, only admins and owners can add the server.
+
+### Amp
+
+1. Open Amp's settings, then **Workspace Settings** to add Patchstack for everyone in the workspace, or **Personal Settings** for yourself only. Under **Integrations & MCP**, select **Add MCP Server**.
+2. Paste `https://api.patchstack.com/mcp` as the server URL. Enter `Patchstack` as the name and `patchstack` as the ID. Amp shows **OAuth Detected**. Select **Connect**.
+
+   ![The Add MCP Server form in Amp with the Patchstack URL, name and ID, and OAuth detected](@images/mcp-amp-1-add-server.png)
+
+3. Sign in to Patchstack. In a workspace, each member signs in with their own Patchstack account.
 
 ### Grok Build
 
