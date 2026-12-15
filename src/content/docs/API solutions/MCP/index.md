@@ -31,17 +31,7 @@ Every app connects the same way. You add the server address below, then sign in 
 https://api.patchstack.com/mcp
 ```
 
-Pick your app:
-
-- [Claude Code](#claude-code)
-- [Claude (claude.ai and Claude Desktop)](#claude-claudeai-and-claude-desktop)
-- [ChatGPT](#chatgpt)
-- [Grok Build](#grok-build)
-- [Lovable](#lovable)
-- [v0](#v0)
-- [VS Code](#vs-code)
-
-Other apps that support remote MCP servers with OAuth sign-in can work too. If sign-in fails with "invalid_redirect_uri", the app is not supported yet. Tell Patchstack support which app you use.
+The steps for each supported app are below. Other apps that support remote MCP servers with OAuth sign-in can work too. If sign-in fails with "invalid_redirect_uri", the app is not supported yet. Tell Patchstack support which app you use.
 
 ### Sign in to Patchstack
 
