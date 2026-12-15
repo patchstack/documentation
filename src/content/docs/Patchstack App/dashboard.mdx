@@ -192,6 +192,8 @@ The **Vulnerabilities** card splits every advisory standing against your sites b
 - **Exploitable** — worth scheduling.
 - **No to low impact** — not expected to be exploited, and never given a RapidMitigate rule.
 
+**Build tools only** appears when a JavaScript app has findings in packages that only its build tooling reaches, through `devDependencies`. The running app does not load those packages, so they are left out of the total and the three rows above and counted here instead. An advisory is counted here only when that is true on every app that has it.
+
 Under them, **No official fix** counts the advisories whose author has released no patched version. There is nothing to update to, so an update cannot close them — protection can hold them off in the meantime. They are counted in the three rows above as well, which is why they have no color of their own on the bar.
 
 ## Packages
