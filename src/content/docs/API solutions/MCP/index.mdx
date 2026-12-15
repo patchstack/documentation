@@ -11,6 +11,22 @@ head:
       content: noindex
 ---
 
+import { Image } from 'astro:assets';
+import mcpConsent from '@images/mcp-consent.png';
+import mcpAmp1AddServer from '@images/mcp-amp-1-add-server.png';
+import mcpGrok1Create from '@images/mcp-grok-1-create.png';
+import mcpGrok2Form from '@images/mcp-grok-2-form.png';
+import mcpGrok3Authenticate from '@images/mcp-grok-3-authenticate.png';
+import mcpGrok4Connected from '@images/mcp-grok-4-connected.png';
+import mcpLovable1AddCustom from '@images/mcp-lovable-1-add-custom.png';
+import mcpLovable2Form from '@images/mcp-lovable-2-form.png';
+import mcpLovable3Connected from '@images/mcp-lovable-3-connected.png';
+import mcpV02Form from '@images/mcp-v0-2-form.png';
+import mcpVscode1AddServer from '@images/mcp-vscode-1-add-server.png';
+import mcpVscode2Http from '@images/mcp-vscode-2-http.png';
+import mcpVscode3Url from '@images/mcp-vscode-3-url.png';
+
+
 The Patchstack MCP server lets an AI app look up vulnerabilities and read your Patchstack account. You ask in plain language, for example "Is this plugin version vulnerable?" or "Which of my sites have vulnerabilities?". The app calls the server and answers from Patchstack data.
 
 You can use any app that supports remote MCP servers.
@@ -37,7 +53,7 @@ The steps for each supported app are below. Other apps that support remote MCP s
 
 Each app opens a Patchstack page that asks you to approve the connection. It shows the app's name, where it returns to, and what it can do. Check that you are signed in to the right Patchstack account, then select **Authorize**.
 
-![The Patchstack authorization request, listing what the app will be able to do, with Deny and Authorize buttons](@images/mcp-consent.png)
+<Image src={mcpConsent} alt="The Patchstack authorization request, listing what the app will be able to do, with Deny and Authorize buttons" width={300} />
 
 ### Claude Code
 
@@ -76,7 +92,7 @@ In Business, Enterprise and Edu workspaces, an admin must allow **Create plugins
 1. Open Amp's settings, then **Workspace Settings** to add Patchstack for everyone in the workspace, or **Personal Settings** for yourself only. Under **Integrations & MCP**, select **Add MCP Server**.
 2. Paste `https://api.patchstack.com/mcp` as the server URL. Enter `Patchstack` as the name and `patchstack` as the ID. Amp shows **OAuth Detected**. Select **Connect**.
 
-   ![The Add MCP Server form in Amp with the Patchstack URL, name and ID, and OAuth detected](@images/mcp-amp-1-add-server.png)
+   <Image src={mcpAmp1AddServer} alt="The Add MCP Server form in Amp with the Patchstack URL, name and ID, and OAuth detected" width={516} />
 
 3. Sign in to Patchstack. In a workspace, each member signs in with their own Patchstack account.
 
@@ -86,33 +102,33 @@ Add the server once in the Grok Build dashboard. Your agents can then use it.
 
 1. Open **Plugins** in the Grok Build dashboard. Select **Create**, then **Custom MCP**.
 
-   ![The Grok Build Plugins page with the Create menu open on Custom MCP](@images/mcp-grok-1-create.png)
+   <Image src={mcpGrok1Create} alt="The Grok Build Plugins page with the Create menu open on Custom MCP" width={600} />
 
 2. Enter `patchstack` as the name, keep the **HTTP** transport, and enter `https://api.patchstack.com/mcp` as the URL. Leave the OAuth client fields empty. Select **Add server**.
 
-   ![The Add MCP server form in Grok Build with the Patchstack name and URL filled in](@images/mcp-grok-2-form.png)
+   <Image src={mcpGrok2Form} alt="The Add MCP server form in Grok Build with the Patchstack name and URL filled in" width={320} />
 
 3. Under **Requires attention**, select **Authenticate** next to patchstack and sign in to Patchstack.
 
-   ![The patchstack server marked Needs authentication, with an Authenticate button](@images/mcp-grok-3-authenticate.png)
+   <Image src={mcpGrok3Authenticate} alt="The patchstack server marked Needs authentication, with an Authenticate button" width={600} />
 
 4. When the dot next to patchstack turns green, the server is connected.
 
-   ![The patchstack server listed under Your servers with a green dot](@images/mcp-grok-4-connected.png)
+   <Image src={mcpGrok4Connected} alt="The patchstack server listed under Your servers with a green dot" width={600} />
 
 ### Lovable
 
 1. Open **Connectors** in Lovable. Select **Add custom**, then **MCP server**.
 
-   ![The Lovable Connectors window with the Add custom menu open on MCP server](@images/mcp-lovable-1-add-custom.png)
+   <Image src={mcpLovable1AddCustom} alt="The Lovable Connectors window with the Add custom menu open on MCP server" width={600} />
 
 2. Enter `Patchstack` as the server name and `https://api.patchstack.com/mcp` as the server URL. Keep **OAuth (default)** and choose who can see the server. Select **Add & authorize**.
 
-   ![The Add MCP server form in Lovable with the Patchstack name and URL and OAuth selected](@images/mcp-lovable-2-form.png)
+   <Image src={mcpLovable2Form} alt="The Add MCP server form in Lovable with the Patchstack name and URL and OAuth selected" width={600} />
 
 3. Sign in to Patchstack. Lovable shows Patchstack as **Connected**.
 
-   ![Patchstack shown as Connected in Lovable, with read-only tools set to Always allow and write tools set to Ask each time](@images/mcp-lovable-3-connected.png)
+   <Image src={mcpLovable3Connected} alt="Patchstack shown as Connected in Lovable, with read-only tools set to Always allow and write tools set to Ask each time" width={600} />
 
 Lovable asks you before each tool that can change your account, such as adding a site. You can change that under **Manage my agent's permissions**.
 
@@ -121,7 +137,7 @@ Lovable asks you before each tool that can change your account, such as adding a
 1. Open **Plugins** in v0 and select the **MCP** filter. Select **Connect custom**.
 2. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL. Under **Authentication**, select **OAuth**, then **Authorize**.
 
-   ![The Add Custom MCP Connection form in v0 with the Patchstack name and URL and OAuth selected](@images/mcp-v0-2-form.png)
+   <Image src={mcpV02Form} alt="The Add Custom MCP Connection form in v0 with the Patchstack name and URL and OAuth selected" width={420} />
 
 3. Sign in to Patchstack.
 
@@ -131,15 +147,15 @@ These steps work in VS Code and in VS Code for the web (vscode.dev). Using the t
 
 1. Open the Command Palette and run **MCP: Add Server...**.
 
-   ![The VS Code Command Palette with MCP: Add Server selected](@images/mcp-vscode-1-add-server.png)
+   <Image src={mcpVscode1AddServer} alt="The VS Code Command Palette with MCP: Add Server selected" width={520} />
 
 2. Choose **HTTP (HTTP or Server-Sent Events)**.
 
-   ![The list of MCP server types with HTTP selected](@images/mcp-vscode-2-http.png)
+   <Image src={mcpVscode2Http} alt="The list of MCP server types with HTTP selected" width={520} />
 
 3. Enter `https://api.patchstack.com/mcp` as the server URL. Then enter `patchstack` as the server ID, and choose **Global** to use it in every workspace.
 
-   ![The Enter Server URL box with the Patchstack MCP URL](@images/mcp-vscode-3-url.png)
+   <Image src={mcpVscode3Url} alt="The Enter Server URL box with the Patchstack MCP URL" width={520} />
 
 4. VS Code adds the server to `mcp.json` and starts it. Sign in to Patchstack when VS Code asks.
 
