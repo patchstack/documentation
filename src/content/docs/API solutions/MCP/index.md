@@ -23,7 +23,7 @@ The Patchstack MCP server is in early access. If it is not on for your account, 
 Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to ask for access.
 :::
 
-## Connect your AI app
+## Setup
 
 Every app connects the same way. You add the server address below, then sign in to Patchstack in your browser and approve the request.
 
@@ -239,7 +239,7 @@ The connection expired or was disconnected. Sign in again from your app: in Clau
 
 ### "Authentication required"
 
-The app sent no sign-in details. Sign in to Patchstack from your app. If the server is not listed, add it again as shown in [Connect your AI app](#connect-your-ai-app).
+The app sent no sign-in details. Sign in to Patchstack from your app. If the server is not listed, add it again as shown in [Setup](#setup).
 
 ### "Rate limit exceeded"
 
