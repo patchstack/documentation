@@ -23,7 +23,33 @@ The Patchstack MCP server is in early access. If it is not on for your account, 
 Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to ask for access.
 :::
 
-## Connect Claude Code
+## Connect your AI app
+
+Every app connects the same way. You add the server address below, then sign in to Patchstack in your browser and approve the request.
+
+```text
+https://api.patchstack.com/mcp
+```
+
+Pick your app:
+
+- [Claude Code](#claude-code)
+- [Claude (claude.ai and Claude Desktop)](#claude-claudeai-and-claude-desktop)
+- [ChatGPT](#chatgpt)
+- [Grok Build](#grok-build)
+- [Lovable](#lovable)
+- [v0](#v0)
+- [VS Code](#vs-code)
+
+Other apps that support remote MCP servers with OAuth sign-in can work too. If sign-in fails with "invalid_redirect_uri", the app is not supported yet. Tell Patchstack support which app you use.
+
+### Sign in to Patchstack
+
+Each app opens a Patchstack page that asks you to approve the connection. It shows the app's name, where it returns to, and what it can do. Check that you are signed in to the right Patchstack account, then select **Authorize**.
+
+![The Patchstack authorization request, listing what the app will be able to do, with Deny and Authorize buttons](@images/mcp-consent.png)
+
+### Claude Code
 
 Run:
 
@@ -33,7 +59,103 @@ claude mcp add --transport http patchstack https://api.patchstack.com/mcp
 
 Then run `/mcp` in Claude Code, select **patchstack** and sign in to Patchstack in your browser.
 
-To use another app, add `https://api.patchstack.com/mcp` as a remote MCP server and sign in when the app asks.
+### Claude (claude.ai and Claude Desktop)
+
+1. Open **Plugins** in Claude. **Settings > Connectors** opens the same page.
+2. Select **Add**, then **Add custom connector**.
+3. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL, then select **Add**.
+4. Select **Connect** next to Patchstack and sign in to Patchstack.
+
+On Team and Enterprise plans, only an Owner can add a custom connector. If **Add custom connector** is greyed out, ask an Owner to add Patchstack for your organization. Each member then selects **Connect** and signs in with their own Patchstack account.
+
+### ChatGPT
+
+Custom MCP servers work in ChatGPT on the web.
+
+1. Open **Plugins** in ChatGPT.
+2. Select the plus button, then **Add custom MCP server**.
+3. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL. Choose OAuth for authentication.
+4. Read the warning, check **I understand and want to continue**, and select **Create as a plugin**.
+5. Sign in to Patchstack when ChatGPT asks.
+6. In a new chat, type `@` and select Patchstack.
+
+In Business, Enterprise and Edu workspaces, an admin must allow **Create plugins with MCPs** in the workspace settings. In Business workspaces, only admins and owners can add the server.
+
+### Grok Build
+
+Add the server once in the Grok Build dashboard. Your agents can then use it.
+
+1. Open **Plugins** in the Grok Build dashboard. Select **Create**, then **Custom MCP**.
+
+   ![The Grok Build Plugins page with the Create menu open on Custom MCP](@images/mcp-grok-1-create.png)
+
+2. Enter `patchstack` as the name, keep the **HTTP** transport, and enter `https://api.patchstack.com/mcp` as the URL. Leave the OAuth client fields empty. Select **Add server**.
+
+   ![The Add MCP server form in Grok Build with the Patchstack name and URL filled in](@images/mcp-grok-2-form.png)
+
+3. Under **Requires attention**, select **Authenticate** next to patchstack and sign in to Patchstack.
+
+   ![The patchstack server marked Needs authentication, with an Authenticate button](@images/mcp-grok-3-authenticate.png)
+
+4. When the dot next to patchstack turns green, the server is connected.
+
+   ![The patchstack server listed under Your servers with a green dot](@images/mcp-grok-4-connected.png)
+
+### Lovable
+
+1. Open **Connectors** in Lovable. Select **Add custom**, then **MCP server**.
+
+   ![The Lovable Connectors window with the Add custom menu open on MCP server](@images/mcp-lovable-1-add-custom.png)
+
+2. Enter `Patchstack` as the server name and `https://api.patchstack.com/mcp` as the server URL. Keep **OAuth (default)** and choose who can see the server. Select **Add & authorize**.
+
+   ![The Add MCP server form in Lovable with the Patchstack name and URL and OAuth selected](@images/mcp-lovable-2-form.png)
+
+3. Sign in to Patchstack. Lovable shows Patchstack as **Connected**.
+
+   ![Patchstack shown as Connected in Lovable, with read-only tools set to Always allow and write tools set to Ask each time](@images/mcp-lovable-3-connected.png)
+
+Lovable asks you before each tool that can change your account, such as adding a site. You can change that under **Manage my agent's permissions**.
+
+### v0
+
+1. Open **Plugins** in v0 and select the **MCP** filter. Select **Connect custom**.
+2. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL. Under **Authentication**, select **OAuth**, then **Authorize**.
+
+   ![The Add Custom MCP Connection form in v0 with the Patchstack name and URL and OAuth selected](@images/mcp-v0-2-form.png)
+
+3. Sign in to Patchstack.
+
+### VS Code
+
+These steps work in VS Code and in VS Code for the web (vscode.dev). Using the tools needs GitHub Copilot Chat in agent mode.
+
+1. Open the Command Palette and run **MCP: Add Server...**.
+
+   ![The VS Code Command Palette with MCP: Add Server selected](@images/mcp-vscode-1-add-server.png)
+
+2. Choose **HTTP (HTTP or Server-Sent Events)**.
+
+   ![The list of MCP server types with HTTP selected](@images/mcp-vscode-2-http.png)
+
+3. Enter `https://api.patchstack.com/mcp` as the server URL. Then enter `patchstack` as the server ID, and choose **Global** to use it in every workspace.
+
+   ![The Enter Server URL box with the Patchstack MCP URL](@images/mcp-vscode-3-url.png)
+
+4. VS Code adds the server to `mcp.json` and starts it. Sign in to Patchstack when VS Code asks.
+
+The entry in `mcp.json` looks like this:
+
+```json
+{
+  "servers": {
+    "patchstack": {
+      "url": "https://api.patchstack.com/mcp",
+      "type": "http"
+    }
+  }
+}
+```
 
 ## Access and permissions
 
@@ -123,11 +245,11 @@ Early access is not on for your account. Contact Patchstack support at [support@
 
 ### "Token has expired" or "Invalid token"
 
-The connection expired or was disconnected. In Claude Code, run `/mcp`, select **patchstack** and sign in again. If you disconnected the app in Patchstack, or changed or reset your Patchstack password, you must sign in again too. On sign-in you can also see "Refresh token is invalid or expired", which means the same.
+The connection expired or was disconnected. Sign in again from your app: in Claude Code, run `/mcp` and select **patchstack**; in other apps, reconnect Patchstack where you added it. If you disconnected the app in Patchstack, or changed or reset your Patchstack password, you must sign in again too. On sign-in you can also see "Refresh token is invalid or expired", which means the same.
 
 ### "Authentication required"
 
-The app sent no sign-in details. Run `/mcp` and sign in. If the server is not listed, add it again with the command above.
+The app sent no sign-in details. Sign in to Patchstack from your app. If the server is not listed, add it again as shown in [Connect your AI app](#connect-your-ai-app).
 
 ### "Rate limit exceeded"
 
@@ -157,6 +279,10 @@ The file is too large to send as content. Ask the app to pass the dependencies a
 
 The connection has read-only permission, so it cannot add sites. Disconnect the app, connect it again, and approve write access.
 
+### "invalid_redirect_uri" when signing in
+
+Patchstack does not support this app yet. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) and say which app you use.
+
 ### The server does not show up or fails to start
 
-Run `claude mcp list` and check that the address is `https://api.patchstack.com/mcp` and the transport is `http`. Remove it with `claude mcp remove patchstack` and add it again.
+In Claude Code, run `claude mcp list` and check that the address is `https://api.patchstack.com/mcp` and the transport is `http`. Remove it with `claude mcp remove patchstack` and add it again.
