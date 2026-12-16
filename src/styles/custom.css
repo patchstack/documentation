@@ -81,7 +81,7 @@ header button {
 	}
 
 	.starlight-aside--note {
-		--sl-color-asides-text-accent: white;
+		--sl-color-asides-text-accent: #17181c;
 		border-color: #457700;
 		background-color: #afe614;
 	}
