@@ -217,8 +217,8 @@ These tools check the dependencies of a code project. They only check what you s
 
 | Tool | What it does | Reads or changes |
 |---|---|---|
-| `patchstack_check_npm_packages` | Checks an app's npm packages for vulnerabilities, from `package.json` or `package-lock.json`. | Reads |
-| `patchstack_check_composer_packages` | Checks an app's Composer packages for vulnerabilities, from `composer.json` or `composer.lock`. | Reads |
+| `patchstack_check_npm_packages` | Checks a project's npm packages for vulnerabilities, from `package.json` or `package-lock.json`. | Reads |
+| `patchstack_check_composer_packages` | Checks a project's Composer packages for vulnerabilities, from `composer.json` or `composer.lock`. | Reads |
 | `patchstack_build_manifest` | Checks a flat list of dependencies you pass in, such as `{"lodash": "^4.17.21"}`. | Reads |
 
 ### Your sites
@@ -227,11 +227,11 @@ These tools check the dependencies of a code project. They only check what you s
 |---|---|---|
 | `patchstack_get_account` | Shows which Patchstack account you are signed in as: its email, its plan, and the workspace name and your role there. | Reads |
 | `patchstack_list_user_websites` | Lists the sites in your account, with each site's type (WordPress, app or other) and whether it is yours or shared through a workspace. | Reads |
-| `patchstack_get_fleet_overview` | Shows which sites to look at first: ranks your sites by risk and gives exact counts for the whole account: sites by sync state, sites with protection off, vulnerabilities an update fixes, and the 10 most vulnerable packages. | Reads |
+| `patchstack_get_fleet_overview` | Shows which sites to look at first. Ranks your sites by risk and gives exact counts for the whole account: sites by sync state, sites with protection off, vulnerabilities an update fixes, and the 10 most vulnerable packages. | Reads |
 | `patchstack_check_site_exists` | Checks whether a site URL is in your account. It never adds the site. | Reads |
 | `patchstack_complete_check` | Finds a site in your account by URL and gives its site ID, with next steps for checking the project. It never adds the site. | Reads |
-| `patchstack_get_site_status` | Shows whether a site is connected and protected: whether it is connected, when it last synced, whether protection is on, and how many packages are vulnerable or outdated, counted as on the site's Packages page. | Reads |
-| `patchstack_get_site_vulnerabilities` | Shows what to fix first on a site: lists the vulnerabilities Patchstack found on it, most urgent first, 100 at a time, with the exact total. The site must be connected. | Reads |
+| `patchstack_get_site_status` | Shows whether a site is connected and protected: when it last synced, whether protection is on, and how many packages are vulnerable or outdated, counted as on the site's Packages page. | Reads |
+| `patchstack_get_site_vulnerabilities` | Shows what to fix first on a site. Lists the vulnerabilities Patchstack found on it, open and exploited ones first, 100 at a time, with the exact total. The site must be connected. | Reads |
 | `patchstack_get_config_file` | Returns the content of a `patchstack.json` file that holds a site ID, so a later session knows which site the project is. | Reads |
 | `patchstack_add_site` | Adds one or more sites to your account. | Changes |
 | `patchstack_connect_wp_site` | Adds a WordPress site if needed, and gives you the command that installs the Patchstack plugin and a link to the license key. | Changes |
