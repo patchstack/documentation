@@ -201,3 +201,31 @@ starlight-tabs .tab [role='tab'][aria-selected='true'] {
 	--sl-color-border-badge: #ffd147;
 	--sl-color-text-badge: #7a5200;
 }
+
+/* On narrow screens, two-column tables stack: the first cell above the second */
+@media (max-width: 50rem) {
+	.stacked-tables table thead {
+		display: none;
+	}
+	.stacked-tables table,
+	.stacked-tables tbody,
+	.stacked-tables tr,
+	.stacked-tables td {
+		display: block;
+	}
+	.stacked-tables tr {
+		padding: 0.75rem 0;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	.sl-markdown-content .stacked-tables td {
+		border-bottom: 0;
+		padding: 0;
+	}
+	.sl-markdown-content .stacked-tables td + td {
+		padding-top: 0.25rem;
+	}
+	.stacked-tables td:first-child {
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+}

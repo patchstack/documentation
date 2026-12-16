@@ -348,6 +348,8 @@ The app may still show what it fetched earlier in the same chat. That comes from
 
 Changing or resetting your Patchstack password disconnects every app. Sign in again in each one.
 
+<div class="stacked-tables">
+
 ## Tools
 
 Your AI app picks the tool that fits your question. You do not call them yourself.
@@ -425,3 +427,5 @@ Every account gets the core fields of a vulnerability: ID, title, CVE, GHSA, aff
 | "This API key is read-only and cannot perform write operations" | The connection has read-only permission, so it cannot add sites. Disconnect the app, connect it again, and approve write access. |
 | "invalid_redirect_uri" when signing in | Patchstack does not support this app yet. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) and say which app you use. |
 | The server does not show up or fails to start | In Claude Code, run `claude mcp list` and check that the address is `https://api.patchstack.com/mcp` and the transport is `http`. Remove it with `claude mcp remove patchstack` and add it again. |
+
+</div>
