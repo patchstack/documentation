@@ -160,7 +160,9 @@ starlight-tabs .tab > [role='tab']:hover {
 	color: var(--sl-color-white);
 }
 starlight-tabs .tab [role='tab'][aria-selected='true'] {
-	border-color: var(--sl-color-text-accent);
+	background-color: #afe614;
+	border-color: #afe614;
+	color: #17181c;
 }
 
 /* Compact example cards on the MCP page */
