@@ -189,3 +189,15 @@ starlight-tabs .tab [role='tab'][aria-selected='true'] {
 	--sl-color-border-badge: var(--sl-color-gray-4);
 	--sl-color-text-badge: var(--sl-color-gray-2);
 }
+
+/* Caution badges: Patchstack's yellow warning tint (yellow-900 / 800 / 400; light mode yellow-100 / 400 / 700) */
+.sl-markdown-content .sl-badge.caution {
+	--sl-color-bg-badge: #2e1f00;
+	--sl-color-border-badge: #523600;
+	--sl-color-text-badge: #ffd147;
+}
+:root[data-theme='light'] .sl-markdown-content .sl-badge.caution {
+	--sl-color-bg-badge: #fff7d1;
+	--sl-color-border-badge: #ffd147;
+	--sl-color-text-badge: #7a5200;
+}
