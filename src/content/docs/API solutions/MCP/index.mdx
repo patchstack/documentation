@@ -158,7 +158,7 @@ To add it by hand, put the entry in `~/.cursor/mcp.json` for every project, or i
 ```
 
 </TabItem>
-<TabItem label="Claude">
+<TabItem label="Claude (web and desktop)">
 
 <Steps>
 
@@ -194,7 +194,7 @@ In Business, Enterprise and Edu workspaces, an admin must allow **Create plugins
 
 These steps work in VS Code and in VS Code for the web (vscode.dev). Using the tools needs GitHub Copilot Chat in agent mode.
 
-To skip the steps, select **Add to VS Code**. It opens VS Code and shows the server for you to review before you install it.
+To skip the steps, select **Add to VS Code**. It needs VS Code on your computer, so on vscode.dev use the steps below. It opens VS Code and shows the server for you to review before you install it.
 
 <LinkButton href="vscode:mcp/install?%7B%22name%22%3A%22patchstack%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.patchstack.com%2Fmcp%22%7D" variant="secondary" icon="external">Add to VS Code</LinkButton>
 
@@ -331,7 +331,7 @@ If the app asks for write access, it can also:
 - Add sites to your account.
 - Get setup steps for the Patchstack plugin on WordPress sites.
 
-Without write access, it cannot add or connect sites.
+Without write access, it cannot add sites or get plugin setup steps.
 
 ### Security
 
@@ -374,6 +374,8 @@ These tools check the dependencies of a code project. They only check what you s
 | `patchstack_build_manifest` | Checks an app's dependencies from a flat list you pass in, such as `{"lodash": "^4.17.21"}`. |
 
 ### Your sites
+
+All tools here only read, except the two marked as changing your account.
 
 | Tool | What it does |
 |---|---|
