@@ -73,6 +73,8 @@ The Enterprise plan is for hosts, resellers and large organizations that attach 
 
 The Builder and Professional plans come with a 30-day free trial. You need to add a card to start it, and you get the full plan with nothing switched off. Billing starts on day 31 unless you cancel before then.
 
+Each plan's trial is given once. If you switch from Professional to Builder within your first 30 days on Professional, you get the 30-day Builder trial. After that, or if you have had a Builder trial before, a switch to Builder starts with 3 free days.
+
 ## Switching plans
 
 You can switch between Builder and Professional in either direction from the [Subscription](/patchstack-app/account-settings/account-subscription/) page. Your connected sites and apps stay protected during the switch.
