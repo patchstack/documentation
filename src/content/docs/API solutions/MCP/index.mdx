@@ -12,7 +12,7 @@ head:
 ---
 
 import { Image } from 'astro:assets';
-import mcpConsent from '@images/mcp-consent.png';
+import { Aside, Badge, Card, CardGrid, LinkButton, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 import mcpAmp1AddServer from '@images/mcp-amp-1-add-server.png';
 import mcpGrok1Create from '@images/mcp-grok-1-create.png';
 import mcpGrok2Form from '@images/mcp-grok-2-form.png';
@@ -26,57 +26,158 @@ import mcpVscode1AddServer from '@images/mcp-vscode-1-add-server.png';
 import mcpVscode2Http from '@images/mcp-vscode-2-http.png';
 import mcpVscode3Url from '@images/mcp-vscode-3-url.png';
 
+The Patchstack MCP server lets an AI app look up vulnerabilities and read your Patchstack account. You ask in plain language and the app answers from Patchstack data.
 
-The Patchstack MCP server lets an AI app look up vulnerabilities and read your Patchstack account. You ask in plain language, for example "Is this plugin version vulnerable?" or "Which of my sites have vulnerabilities?". The app calls the server and answers from Patchstack data.
+<Aside type="note" title="Early access">
+The Patchstack MCP server is in early access. To ask for access, contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com).
+</Aside>
 
-You can use any app that supports remote MCP servers.
+## Quick start
 
-## Get access
-
-The Patchstack MCP server is in early access. If it is not on for your account, connecting fails with a "not enabled for this account" message.
-
-:::note
-Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to ask for access.
-:::
-
-## Setup
-
-Every app connects the same way: add the server URL, then sign in to Patchstack in your browser and approve the request. Use the copy button to copy the URL.
+Add the server URL to your AI app:
 
 ```text
 https://api.patchstack.com/mcp
 ```
 
-The steps for each supported app are below. Other apps that support remote MCP servers with OAuth sign-in can work too. If sign-in fails with "invalid_redirect_uri", the app is not supported yet. Tell Patchstack support which app you use.
-
-### Sign in to Patchstack
-
-Each app opens a Patchstack page that asks you to approve the connection. It shows the app's name, where it returns to, and what it can do. Check that you are signed in to the right Patchstack account, then select **Authorize**.
-
-<Image src={mcpConsent} alt="The Patchstack authorization request, listing what the app will be able to do, with Deny and Authorize buttons" width={300} />
-
-### Claude Code
-
-Run:
+In Claude Code, run:
 
 ```bash
 claude mcp add --transport http patchstack https://api.patchstack.com/mcp
 ```
 
-Then run `/mcp` in Claude Code, select **patchstack** and sign in to Patchstack in your browser.
+Then run `/mcp` and sign in to Patchstack in your browser.
 
-### Claude (claude.ai and Claude Desktop)
+Using another app? See the steps for each app in [Connect your AI app](#setup).
+
+## What you can ask
+
+<div class="prompt-cards">
+
+<CardGrid>
+  <Card title="Check my dependencies">
+    "Check my app's package.json for vulnerable packages."
+  </Card>
+  <Card title="Check a plugin version">
+    "Is WooCommerce 9.1.0 vulnerable?"
+  </Card>
+  <Card title="Look up a CVE">
+    "Tell me about CVE-2024-12345."
+  </Card>
+  <Card title="Decide what to fix first">
+    "What should I fix first on example.com?"
+  </Card>
+  <Card title="Find your riskiest sites">
+    "Which of my sites are most at risk?"
+  </Card>
+  <Card title="Add a site">
+    "Add example.com to my Patchstack account."
+  </Card>
+</CardGrid>
+
+</div>
+
+Your app picks the [tool](#tools) that fits the question.
+
+<span id="setup"></span>
+
+## Connect your AI app
+
+Every app connects the same way: add the server URL, then sign in to Patchstack in your browser and approve the request. Other apps that support remote MCP servers with OAuth sign-in can work too. If sign-in fails with "invalid_redirect_uri", the app is not supported yet. Tell Patchstack support which app you use.
+
+### Sign in to Patchstack
+
+Each app opens a Patchstack page that asks you to approve the connection. It shows the app's name, where it returns to, and what it can do. Check that you are signed in to the right Patchstack account, then select **Authorize**.
+
+<Tabs syncKey="mcp-client">
+<TabItem label="Claude Code">
+
+<Steps>
+
+1. Run:
+
+   ```bash
+   claude mcp add --transport http patchstack https://api.patchstack.com/mcp
+   ```
+
+2. Then run `/mcp` in Claude Code, select **patchstack** and sign in to Patchstack in your browser.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Codex">
+
+<Steps>
+
+1. Add the server:
+
+   ```bash
+   codex mcp add patchstack --url https://api.patchstack.com/mcp
+   ```
+
+2. Sign in to Patchstack:
+
+   ```bash
+   codex mcp login patchstack
+   ```
+
+3. In Codex, run `/mcp` to check that patchstack is listed.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Cursor">
+
+<Steps>
+
+1. Select **Add to Cursor** and confirm in Cursor.
+
+   <LinkButton href="cursor://anysphere.cursor-deeplink/mcp/install?name=patchstack&config=eyJ1cmwiOiJodHRwczovL2FwaS5wYXRjaHN0YWNrLmNvbS9tY3AifQ%3D%3D" variant="secondary" icon="external">Add to Cursor</LinkButton>
+
+2. Sign in to Patchstack when Cursor asks.
+
+</Steps>
+
+The link adds this server:
+
+```json
+{
+  "url": "https://api.patchstack.com/mcp"
+}
+```
+
+To add it by hand, put the entry in `~/.cursor/mcp.json` for every project, or in `.cursor/mcp.json` for one project:
+
+```json
+{
+  "mcpServers": {
+    "patchstack": {
+      "url": "https://api.patchstack.com/mcp"
+    }
+  }
+}
+```
+
+</TabItem>
+<TabItem label="Claude (web and desktop)">
+
+<Steps>
 
 1. Open **Plugins** in Claude. **Settings > Connectors** opens the same page.
 2. Select **Add**, then **Add custom connector**.
 3. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL, then select **Add**.
 4. Select **Connect** next to Patchstack and sign in to Patchstack.
 
+</Steps>
+
 On Team and Enterprise plans, only an Owner can add a custom connector. If **Add custom connector** is greyed out, ask an Owner to add Patchstack for your organization. Each member then selects **Connect** and signs in with their own Patchstack account.
 
-### ChatGPT
+</TabItem>
+<TabItem label="ChatGPT">
 
 Custom MCP servers work in ChatGPT on the web.
+
+<Steps>
 
 1. Open **Plugins** in ChatGPT.
 2. Select the plus button, then **Add custom MCP server**.
@@ -85,79 +186,46 @@ Custom MCP servers work in ChatGPT on the web.
 5. Sign in to Patchstack when ChatGPT asks.
 6. In a new chat, type `@` and select Patchstack.
 
+</Steps>
+
 In Business, Enterprise and Edu workspaces, an admin must allow **Create plugins with MCPs** in the workspace settings. In Business workspaces, only admins and owners can add the server.
 
-### Amp
-
-1. Open Amp's settings, then **Workspace Settings** to add Patchstack for everyone in the workspace, or **Personal Settings** for yourself only. Under **Integrations & MCP**, select **Add MCP Server**.
-2. Paste `https://api.patchstack.com/mcp` as the server URL. Enter `Patchstack` as the name and `patchstack` as the ID. Amp shows **OAuth Detected**. Select **Connect**.
-
-   <Image src={mcpAmp1AddServer} alt="The Add MCP Server form in Amp with the Patchstack URL, name and ID, and OAuth detected" width={516} />
-
-3. Sign in to Patchstack. In a workspace, each member signs in with their own Patchstack account.
-
-### Grok Build
-
-Add the server once in the Grok Build dashboard. Your agents can then use it.
-
-1. Open **Plugins** in the Grok Build dashboard. Select **Create**, then **Custom MCP**.
-
-   <Image src={mcpGrok1Create} alt="The Grok Build Plugins page with the Create menu open on Custom MCP" width={600} />
-
-2. Enter `patchstack` as the name, keep the **HTTP** transport, and enter `https://api.patchstack.com/mcp` as the URL. Leave the OAuth client fields empty. Select **Add server**.
-
-   <Image src={mcpGrok2Form} alt="The Add MCP server form in Grok Build with the Patchstack name and URL filled in" width={320} />
-
-3. Under **Requires attention**, select **Authenticate** next to patchstack and sign in to Patchstack.
-
-   <Image src={mcpGrok3Authenticate} alt="The patchstack server marked Needs authentication, with an Authenticate button" width={600} />
-
-4. When the dot next to patchstack turns green, the server is connected.
-
-   <Image src={mcpGrok4Connected} alt="The patchstack server listed under Your servers with a green dot" width={600} />
-
-### Lovable
-
-1. Open **Connectors** in Lovable. Select **Add custom**, then **MCP server**.
-
-   <Image src={mcpLovable1AddCustom} alt="The Lovable Connectors window with the Add custom menu open on MCP server" width={600} />
-
-2. Enter `Patchstack` as the server name and `https://api.patchstack.com/mcp` as the server URL. Keep **OAuth (default)** and choose who can see the server. Select **Add & authorize**.
-
-   <Image src={mcpLovable2Form} alt="The Add MCP server form in Lovable with the Patchstack name and URL and OAuth selected" width={600} />
-
-3. Sign in to Patchstack. Lovable shows Patchstack as **Connected**.
-
-   <Image src={mcpLovable3Connected} alt="Patchstack shown as Connected in Lovable, with read-only tools set to Always allow and write tools set to Ask each time" width={600} />
-
-Lovable asks you before each tool that can change your account, such as adding a site. You can change that under **Manage my agent's permissions**.
-
-### v0
-
-1. Open **Plugins** in v0 and select the **MCP** filter. Select **Connect custom**.
-2. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL. Under **Authentication**, select **OAuth**, then **Authorize**.
-
-   <Image src={mcpV02Form} alt="The Add Custom MCP Connection form in v0 with the Patchstack name and URL and OAuth selected" width={420} />
-
-3. Sign in to Patchstack.
-
-### VS Code
+</TabItem>
+<TabItem label="VS Code">
 
 These steps work in VS Code and in VS Code for the web (vscode.dev). Using the tools needs GitHub Copilot Chat in agent mode.
 
+To skip the steps, select **Add to VS Code**. It needs VS Code on your computer, so on vscode.dev use the steps below. It opens VS Code and shows the server for you to review before you install it.
+
+<LinkButton href="vscode:mcp/install?%7B%22name%22%3A%22patchstack%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.patchstack.com%2Fmcp%22%7D" variant="secondary" icon="external">Add to VS Code</LinkButton>
+
+The link adds this server:
+
+```json
+{
+  "name": "patchstack",
+  "type": "http",
+  "url": "https://api.patchstack.com/mcp"
+}
+```
+
+<Steps>
+
 1. Open the Command Palette and run **MCP: Add Server...**.
 
-   <Image src={mcpVscode1AddServer} alt="The VS Code Command Palette with MCP: Add Server selected" width={520} />
+   <Image loading="eager" src={mcpVscode1AddServer} alt="The VS Code Command Palette with MCP: Add Server selected" width={520} />
 
 2. Choose **HTTP (HTTP or Server-Sent Events)**.
 
-   <Image src={mcpVscode2Http} alt="The list of MCP server types with HTTP selected" width={520} />
+   <Image loading="eager" src={mcpVscode2Http} alt="The list of MCP server types with HTTP selected" width={520} />
 
 3. Enter `https://api.patchstack.com/mcp` as the server URL. Then enter `patchstack` as the server ID, and choose **Global** to use it in every workspace.
 
-   <Image src={mcpVscode3Url} alt="The Enter Server URL box with the Patchstack MCP URL" width={520} />
+   <Image loading="eager" src={mcpVscode3Url} alt="The Enter Server URL box with the Patchstack MCP URL" width={520} />
 
 4. VS Code adds the server to `mcp.json` and starts it. Sign in to Patchstack when VS Code asks.
+
+</Steps>
 
 The entry in `mcp.json` looks like this:
 
@@ -172,22 +240,107 @@ The entry in `mcp.json` looks like this:
 }
 ```
 
-## Access and permissions
+</TabItem>
+<TabItem label="Grok Build">
+
+Add the server once in the Grok Build dashboard. Your agents can then use it.
+
+<Steps>
+
+1. Open **Plugins** in the Grok Build dashboard. Select **Create**, then **Custom MCP**.
+
+   <Image loading="eager" src={mcpGrok1Create} alt="The Grok Build Plugins page with the Create menu open on Custom MCP" width={600} />
+
+2. Enter `patchstack` as the name, keep the **HTTP** transport, and enter `https://api.patchstack.com/mcp` as the URL. Leave the OAuth client fields empty. Select **Add server**.
+
+   <Image loading="eager" src={mcpGrok2Form} alt="The Add MCP server form in Grok Build with the Patchstack name and URL filled in" width={320} />
+
+3. Under **Requires attention**, select **Authenticate** next to patchstack and sign in to Patchstack.
+
+   <Image loading="eager" src={mcpGrok3Authenticate} alt="The patchstack server marked Needs authentication, with an Authenticate button" width={600} />
+
+4. When the dot next to patchstack turns green, the server is connected.
+
+   <Image loading="eager" src={mcpGrok4Connected} alt="The patchstack server listed under Your servers with a green dot" width={600} />
+
+</Steps>
+
+`grok mcp doctor` in the terminal can say "needs sign-in" even when the tools work, because it doesn't see sign-ins made in a Grok session. To make the check pass, sign in to patchstack from `/mcps` in Grok.
+
+</TabItem>
+<TabItem label="Lovable">
+
+<Steps>
+
+1. Open **Connectors** in Lovable. Select **Add custom**, then **MCP server**.
+
+   <Image loading="eager" src={mcpLovable1AddCustom} alt="The Lovable Connectors window with the Add custom menu open on MCP server" width={600} />
+
+2. Enter `Patchstack` as the server name and `https://api.patchstack.com/mcp` as the server URL. Keep **OAuth (default)** and choose who can see the server. Select **Add & authorize**.
+
+   <Image loading="eager" src={mcpLovable2Form} alt="The Add MCP server form in Lovable with the Patchstack name and URL and OAuth selected" width={600} />
+
+3. Sign in to Patchstack. Lovable shows Patchstack as **Connected**.
+
+   <Image loading="eager" src={mcpLovable3Connected} alt="Patchstack shown as Connected in Lovable, with read-only tools set to Always allow and write tools set to Ask each time" width={600} />
+
+</Steps>
+
+Lovable asks you before each tool that can change your account, such as adding a site. You can change that under **Manage my agent's permissions**.
+
+</TabItem>
+<TabItem label="v0">
+
+<Steps>
+
+1. Open **Plugins** in v0 and select the **MCP** filter. Select **Connect custom**.
+2. Enter `Patchstack` as the name and `https://api.patchstack.com/mcp` as the URL. Under **Authentication**, select **OAuth**, then **Authorize**.
+
+   <Image loading="eager" src={mcpV02Form} alt="The Add Custom MCP Connection form in v0 with the Patchstack name and URL and OAuth selected" width={420} />
+
+3. Sign in to Patchstack.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Amp">
+
+<Steps>
+
+1. Open Amp's settings, then **Workspace Settings** to add Patchstack for everyone in the workspace, or **Personal Settings** for yourself only. Under **Integrations & MCP**, select **Add MCP Server**.
+2. Paste `https://api.patchstack.com/mcp` as the server URL. Enter `Patchstack` as the name and `patchstack` as the ID. Amp shows **OAuth Detected**. Select **Connect**.
+
+   <Image loading="eager" src={mcpAmp1AddServer} alt="The Add MCP Server form in Amp with the Patchstack URL, name and ID, and OAuth detected" width={516} />
+
+3. Sign in to Patchstack. In a workspace, each member signs in with their own Patchstack account.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+## Permissions and security
 
 The connection acts as you. It sees the sites your Patchstack user can see, and nothing else.
 
 When you sign in, Patchstack shows what the app is asking to do. Every app can:
 
 - Look up and search Patchstack vulnerability data.
-- Check your project's packages for known vulnerabilities.
+- Check your app's packages for known vulnerabilities.
 - See the sites in your account, their status and the vulnerabilities found on them.
 
 If the app asks for write access, it can also:
 
-- Add new sites to your account.
-- Connect WordPress sites to Patchstack.
+- Add sites to your account.
+- Get setup steps for the Patchstack plugin on WordPress sites.
 
-Without write access, it cannot add or connect sites.
+Without write access, it cannot add sites or get plugin setup steps.
+
+### Security
+
+<Aside type="caution" title="Keep approval on for tools that change your account">
+Tool results can contain text from outside sources, such as vulnerability titles. An app can mistake that text for an instruction. Keep approval on for the two tools that change your account, `patchstack_add_site` and `patchstack_connect_wp_site`. Use only test sites when you try the server out.
+</Aside>
 
 ### Disconnect an app
 
@@ -197,6 +350,8 @@ The app may still show what it fetched earlier in the same chat. That comes from
 
 Changing or resetting your Patchstack password disconnects every app. Sign in again in each one.
 
+<div class="stacked-tables">
+
 ## Tools
 
 Your AI app picks the tool that fits your question. You do not call them yourself.
@@ -205,38 +360,40 @@ Your AI app picks the tool that fits your question. You do not call them yoursel
 
 These tools read the Patchstack vulnerability database. They do not change your account.
 
-| Tool | What it does | Reads or changes |
-|---|---|---|
-| `patchstack_check_product` | Checks one package, plugin or theme, by its exact name and version, for known vulnerabilities. | Reads |
-| `patchstack_batch_check` | Checks up to 50 packages, plugins or themes at once. Also accepts the output of `wp plugin list` and `wp theme list`. | Reads |
-| `patchstack_get_vulnerability` | Gets the details of one vulnerability by its Patchstack ID or CVE. | Reads |
-| `patchstack_search` | Searches vulnerabilities by keyword, CVE, GHSA or part of a product name. | Reads |
-| `patchstack_get_latest` | Lists the most recent WordPress vulnerabilities. | Reads |
+| Tool | What it does |
+|---|---|
+| `patchstack_check_product` | Checks one package, plugin or theme, by its exact name and version, for known vulnerabilities. |
+| `patchstack_batch_check` | Checks up to 50 packages, plugins or themes at once. Also accepts the output of `wp plugin list` and `wp theme list`. |
+| `patchstack_get_vulnerability` | Gets the details of one vulnerability by its Patchstack ID or CVE. |
+| `patchstack_search` | Searches vulnerabilities by keyword, CVE, GHSA or part of a product name. |
+| `patchstack_get_latest` | Lists the most recent WordPress vulnerabilities. |
 
 ### Check a project's dependencies
 
 These tools check the dependencies of a code project. They only check what you send them.
 
-| Tool | What it does | Reads or changes |
-|---|---|---|
-| `patchstack_check_npm_packages` | Checks a project's npm packages for vulnerabilities, from `package.json` or `package-lock.json`. | Reads |
-| `patchstack_check_composer_packages` | Checks a project's Composer packages for vulnerabilities, from `composer.json` or `composer.lock`. | Reads |
-| `patchstack_build_manifest` | Checks an app's dependencies from a flat list you pass in, such as `{"lodash": "^4.17.21"}`. | Reads |
+| Tool | What it does |
+|---|---|
+| `patchstack_check_npm_packages` | Checks a project's npm packages for vulnerabilities, from `package.json` or `package-lock.json`. |
+| `patchstack_check_composer_packages` | Checks a project's Composer packages for vulnerabilities, from `composer.json` or `composer.lock`. |
+| `patchstack_build_manifest` | Checks an app's dependencies from a flat list you pass in, such as `{"lodash": "^4.17.21"}`. |
 
 ### Your sites
 
-| Tool | What it does | Reads or changes |
-|---|---|---|
-| `patchstack_get_account` | Shows which Patchstack account you are signed in as: its email, its plan, and the workspace name and your role there. | Reads |
-| `patchstack_list_user_websites` | Lists the sites in your account, with each site's type (WordPress, app or other) and whether it is yours or shared through a workspace. | Reads |
-| `patchstack_get_fleet_overview` | Ranks the sites in your account by risk and gives exact counts for the whole account: sites by sync state, sites with protection off, vulnerabilities an update fixes, and the 10 most vulnerable packages. | Reads |
-| `patchstack_check_site_exists` | Checks whether a site URL is in your account. It never adds the site. | Reads |
-| `patchstack_complete_check` | Finds a site in your account by URL and gives its site ID, with next steps for checking the project. It never adds the site. | Reads |
-| `patchstack_get_site_status` | Shows whether a site is connected, when it last synced, whether its protection switch is on, and how many packages are vulnerable or outdated, counted as on the site's Packages page. | Reads |
-| `patchstack_get_site_vulnerabilities` | Lists the vulnerabilities on a site, most urgent first, 100 at a time, with the exact total. The site must be connected. | Reads |
-| `patchstack_get_config_file` | Returns the content of a `patchstack.json` file that holds a site ID, so a later session knows which site the project is. | Reads |
-| `patchstack_add_site` | Adds one or more sites to your account. | Changes |
-| `patchstack_connect_wp_site` | Adds a WordPress site if needed, and gives you the command that installs the Patchstack plugin and a link to the license key. | Changes |
+All tools here only read, except the two marked as changing your account.
+
+| Tool | What it does |
+|---|---|
+| `patchstack_get_account` | Shows which Patchstack account you are signed in as: its email, its plan, and the workspace name and your role there. |
+| `patchstack_list_user_websites` | Lists the sites in your account, with each site's type (WordPress, app or other) and whether it is yours or shared through a workspace. |
+| `patchstack_get_fleet_overview` | Ranks the sites in your account by risk and gives exact counts for the whole account: sites by sync state, sites with protection off, vulnerabilities an update fixes, and the 10 most vulnerable packages. |
+| `patchstack_check_site_exists` | Checks whether a site URL is in your account. It never adds the site. |
+| `patchstack_complete_check` | Finds a site in your account by URL and gives its site ID, with next steps for checking the project. It never adds the site. |
+| `patchstack_get_site_status` | Shows whether a site is connected, when it last synced, whether its protection switch is on, and how many packages are vulnerable or outdated, counted as on the site's Packages page. |
+| `patchstack_get_site_vulnerabilities` | Lists the vulnerabilities on a site, most urgent first, 100 at a time, with the exact total. The site must be connected. |
+| `patchstack_get_config_file` | Returns the content of a `patchstack.json` file that holds a site ID, so a later session knows which site the project is. |
+| `patchstack_add_site` | Adds one or more sites to your account. <Badge text="Changes your account" variant="caution" /> |
+| `patchstack_connect_wp_site` | Adds a WordPress site if needed, and gives you the command that installs the Patchstack plugin and a link to the license key. <Badge text="Changes your account" variant="caution" /> |
 
 Site tools accept a site URL or a site ID. The app only adds a site when you ask it to. `patchstack_connect_wp_site` does not run the install command for you, and the license key never goes into the chat. You copy it from the Patchstack app.
 
@@ -258,50 +415,19 @@ Every account gets the core fields of a vulnerability: ID, title, CVE, GHSA, aff
 
 ## Troubleshooting
 
-### "MCP access is in early access and is not enabled for this account yet"
+| Error or symptom | What to do |
+|---|---|
+| "MCP access is in early access and is not enabled for this account yet" | Early access is not on for your account. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to request it. It can appear when you sign in or on the first call. If access is on and you still see it, check that you signed in with the right Patchstack account. |
+| "Token has expired" or "Invalid token" | The connection expired or was disconnected. Sign in again from your app: in Claude Code, run `/mcp` and select **patchstack**. In other apps, reconnect Patchstack where you added it. You also need to sign in again if you disconnected the app in Patchstack, or changed or reset your Patchstack password. "Refresh token is invalid or expired" at sign-in means the same. |
+| "Authentication required" | The app sent no sign-in details. Sign in to Patchstack from your app. If the server is not listed, add it again as shown in [Connect your AI app](#setup). |
+| "Rate limit exceeded" | The message reads "MCP server allows 120 requests per minute." Wait a minute and ask again. All apps connected to your account share this limit. |
+| Only some of my sites show up | Ask the app to list all your sites. It may have stopped after the first page. |
+| The site vulnerability list looks short | `patchstack_get_site_vulnerabilities` returns 100 vulnerabilities at a time. The result gives the exact `total`, and a `next_cursor` while more follow. Ask the app to fetch the next page, or open the site in the Patchstack app. |
+| "No site matching ... is in your Patchstack account" | The URL or ID does not match a site you can see. Check it with `patchstack_list_user_websites`. To add the site, ask the app to add it. |
+| "Maximum 5000 dependencies can be checked per request" | The list is too long. Split it into several calls. For a large lock file, ask the app to pass the dependencies as a list instead of the whole file. |
+| "... is larger than 1,000,000 characters" | The file is too large to send as content. Ask the app to pass the dependencies as a list instead. |
+| "This API key is read-only and cannot perform write operations" | The connection has read-only permission, so it cannot add sites. Disconnect the app, connect it again, and approve write access. |
+| "invalid_redirect_uri" when signing in | Patchstack does not support this app yet. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) and say which app you use. |
+| The server does not show up or fails to start | In Claude Code, run `claude mcp list` and check that the address is `https://api.patchstack.com/mcp` and the transport is `http`. Remove it with `claude mcp remove patchstack` and add it again. |
 
-Early access is not on for your account. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) to request it. This can appear when you sign in or on the first call. If it is on and you still see it, check that you signed in with the right Patchstack account.
-
-### "Token has expired" or "Invalid token"
-
-The connection expired or was disconnected. Sign in again from your app: in Claude Code, run `/mcp` and select **patchstack**; in other apps, reconnect Patchstack where you added it. If you disconnected the app in Patchstack, or changed or reset your Patchstack password, you must sign in again too. On sign-in you can also see "Refresh token is invalid or expired", which means the same.
-
-### "Authentication required"
-
-The app sent no sign-in details. Sign in to Patchstack from your app. If the server is not listed, add it again as shown in [Setup](#setup).
-
-### "Rate limit exceeded"
-
-The message reads "MCP server allows 120 requests per minute." Wait a minute and ask again. All apps connected to your account share this limit.
-
-### Only some of my sites show up
-
-Ask the app to list all your sites. It may have stopped after the first page.
-
-### The site vulnerability list looks short
-
-`patchstack_get_site_vulnerabilities` returns 100 vulnerabilities at a time. The result gives the exact `total`, and a `next_cursor` while more follow. Ask the app to fetch the next page, or open the site in the Patchstack app.
-
-### "No site matching ... is in your Patchstack account"
-
-The URL or ID does not match a site you can see. Check it with `patchstack_list_user_websites`. To add the site, ask the app to add it.
-
-### "Maximum 5000 dependencies can be checked per request"
-
-The list is too long. Split it into several calls. For a large lock file, ask the app to pass the dependencies as a list instead of the whole file.
-
-### "... is larger than 1,000,000 characters"
-
-The file is too large to send as content. Ask the app to pass the dependencies as a list instead.
-
-### "This API key is read-only and cannot perform write operations"
-
-The connection has read-only permission, so it cannot add sites. Disconnect the app, connect it again, and approve write access.
-
-### "invalid_redirect_uri" when signing in
-
-Patchstack does not support this app yet. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) and say which app you use.
-
-### The server does not show up or fails to start
-
-In Claude Code, run `claude mcp list` and check that the address is `https://api.patchstack.com/mcp` and the transport is `http`. Remove it with `claude mcp remove patchstack` and add it again.
+</div>
