@@ -47,3 +47,24 @@ test('drops multi-line MDX import and export statements as a whole, outside code
 	assert.deepEqual(splitSections(body, true), [{ heading: null, depth: null, text: 'Body text Inside an aside' }]);
 	assert.match(splitSections('import this from prose', false)[0].text, /import this from prose/);
 });
+
+test('keeps a link whose text is inline code, and strips tags that span lines', () => {
+	const [section] = splitSections('See [`@patchstack/connect`](https://npm.com/x) now.\n<LinkButton\n  href="/a"\n  variant="primary"\n>Go</LinkButton>', true);
+
+	assert.equal(section.text, 'See @patchstack/connect now. Go');
+});
+
+test('keeps prose that starts with import or export inside a paragraph, and headings ending in #', () => {
+	const body = ['We', 'export data here.', '', '## Using C#', 'Text'].join('\n');
+
+	assert.deepEqual(splitSections(body, true), [
+		{ heading: null, depth: null, text: 'We export data here.' },
+		{ heading: 'Using C#', depth: 2, text: 'Text' },
+	]);
+});
+
+test('drops an export that holds a blank line, up to where its brackets close', () => {
+	const body = ['export const rows = [', '  1,', '', '  2,', '];', '', 'Body'].join('\n');
+
+	assert.deepEqual(splitSections(body, true), [{ heading: null, depth: null, text: 'Body' }]);
+});
