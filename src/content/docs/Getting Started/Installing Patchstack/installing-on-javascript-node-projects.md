@@ -112,7 +112,7 @@ What the widget shows depends on the site:
 
 - **Not connected yet:** a one-time **Connect this website** panel, for you to sign in.
 - **Connected:** a **Report a vulnerability** button, so anyone who spots an issue can report it to you.
-- **Published site:** the connect panel and the owner **Log in** link are hidden from visitors.
+- **Published site:** the connect panel and the owner **Log in** link are hidden from visitors. To see the Patchstack panel on your live site, open it with `#patchstack` on the end of the address, for example `https://example.com/#patchstack`. Visitors do not see it.
 
 **Signing in.** The sign-in form leads with **Continue with Patchstack**, which signs you in with the account you are already using at app.patchstack.com. It works for SSO and two-factor accounts. E-mail, Google, GitHub and LinkedIn sign-in are underneath.
 
