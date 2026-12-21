@@ -332,14 +332,15 @@ When you sign in, Patchstack shows what the app is asking to do. Every app can:
 If the app asks for write access, it can also:
 
 - Add sites to your account.
+- Remove sites from your account.
 - Get setup steps for the Patchstack plugin on WordPress sites.
 
-Without write access, it cannot add sites or get plugin setup steps.
+Without write access, it cannot add or remove sites or get plugin setup steps.
 
 ### Security
 
 <Aside type="caution" title="Keep approval on for tools that change your account">
-Tool results can contain text from outside sources, such as vulnerability titles. An app can mistake that text for an instruction. Keep approval on for the two tools that change your account, `patchstack_add_site` and `patchstack_connect_wp_site`. Use only test sites when you try the server out.
+Tool results can contain text from outside sources, such as vulnerability titles. An app can mistake that text for an instruction. Keep approval on for the four tools that change your account: `patchstack_add_site`, `patchstack_connect_wp_site`, `patchstack_onboard_app` and `patchstack_remove_site`. `patchstack_remove_site` deletes a site and cannot be undone, so read what it says will be removed before you approve it. Use only test sites when you try the server out.
 </Aside>
 
 ### Disconnect an app
@@ -380,7 +381,7 @@ These tools check the dependencies of a code project. They only check what you s
 
 ### Your sites
 
-All tools here only read, except the two marked as changing your account.
+All tools here only read, except the four marked as changing your account.
 
 | Tool | What it does |
 |---|---|
@@ -394,8 +395,17 @@ All tools here only read, except the two marked as changing your account.
 | `patchstack_get_config_file` | Returns the content of a `patchstack.json` file that holds a site ID, so a later session knows which site the project is. |
 | `patchstack_add_site` | Adds one or more sites to your account. <Badge text="Changes your account" variant="caution" /> |
 | `patchstack_connect_wp_site` | Adds a WordPress site if needed, and gives you the command that installs the Patchstack plugin and a link to the license key. <Badge text="Changes your account" variant="caution" /> |
+| `patchstack_onboard_app` | Sets up an AI-built app in one call: finds the app in your account or adds it, checks its dependencies for vulnerabilities, and returns the site ID, the vulnerability summary and the commands that connect `@patchstack/connect` and the Patchstack widget. It needs a paid plan to add a new app. <Badge text="Changes your account" variant="caution" /> |
+| `patchstack_remove_site` | Removes sites from your account, as deleting them on the Sites page does. The first call removes nothing: it shows what removing each site deletes, whether it is connected and protected, and its billing effect, with a confirmation code. The sites go only when it is called again with that code within 5 minutes. It cannot be undone. <Badge text="Changes your account" variant="caution" /> |
 
-Site tools accept a site URL or a site ID. The app only adds a site when you ask it to. `patchstack_connect_wp_site` does not run the install command for you, and the license key never goes into the chat. You copy it from the Patchstack app.
+### Help and feedback
+
+| Tool | What it does |
+|---|---|
+| `patchstack_search_docs` | Searches the Patchstack documentation and product pages, and returns the best-matching sections with their page links. It never changes your account. |
+| `patchstack_send_feedback` | Sends your feedback about the MCP server to the Patchstack team, such as an answer that looks wrong or an idea. The app only sends it when you ask or agree, and the team does not reply through it. |
+
+Site tools accept a site URL or a site ID. `patchstack_get_site_status` and `patchstack_get_site_vulnerabilities` also accept the site UUID, and `patchstack_onboard_app`, `patchstack_check_site_exists` and `patchstack_add_site` take it too. When an app was set up with `@patchstack/connect`, the UUID is the `siteUuid` in its `.patchstackrc.json`, and using it keeps the app from being added a second time. `patchstack_remove_site` takes site IDs only. The app only changes your account when you ask it to. `patchstack_connect_wp_site` does not run the install command for you, and the license key never goes into the chat. You copy it from the Patchstack app.
 
 ## Limits and plans
 
@@ -426,7 +436,7 @@ Every account gets the core fields of a vulnerability: ID, title, CVE, GHSA, aff
 | "No site matching ... is in your Patchstack account" | The URL or ID does not match a site you can see. Check it with `patchstack_list_user_websites`. To add the site, ask the app to add it. |
 | "Maximum 5000 dependencies can be checked per request" | The list is too long. Split it into several calls. For a large lock file, ask the app to pass the dependencies as a list instead of the whole file. |
 | "... is larger than 1,000,000 characters" | The file is too large to send as content. Ask the app to pass the dependencies as a list instead. |
-| "This API key is read-only and cannot perform write operations" | The connection has read-only permission, so it cannot add sites. Disconnect the app, connect it again, and approve write access. |
+| "This connection is read-only. Disconnect it in Patchstack and reconnect with permission to add sites." | The connection has read-only permission, so it cannot add or remove sites. Disconnect the app, connect it again, and approve write access. |
 | "invalid_redirect_uri" when signing in | Patchstack does not support this app yet. Contact Patchstack support at [support@patchstack.com](mailto:support@patchstack.com) and say which app you use. |
 | The server does not show up or fails to start | In Claude Code, run `claude mcp list` and check that the address is `https://api.patchstack.com/mcp` and the transport is `http`. Remove it with `claude mcp remove patchstack` and add it again. |
 
