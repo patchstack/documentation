@@ -3,7 +3,7 @@ title: "My AI assistant blocked a Connect command"
 excerpt: "Claude Code or another coding assistant refused to run npm install or npx @patchstack/connect setup. Run the command yourself — in Claude Code, with the ! prefix — and let the assistant carry on."
 hidden: false
 createdAt: "Wed Sep 30 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Wed Sep 30 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 22 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 7.5
   label: "AI assistant blocked a command"
@@ -31,6 +31,10 @@ The commands that usually get stopped are the install itself (`npm install --sav
 <Aside type="caution" title="Telling the assistant it has permission may not be enough">
 Replying "you have permission to run the command" sometimes gets the assistant to try again, but the check that stopped it usually runs outside the conversation, so the second attempt is often blocked too. If it is, use one of the options below instead of repeating yourself.
 </Aside>
+
+## In Claude Code: leave auto mode
+
+The "Auto mode's safety check" message means Claude Code is in auto mode, where a safety check decides what may run. Press `Shift+Tab` until the status bar no longer says `auto mode on`, for example `manual mode on`. Then ask Claude to run the install again and approve the command when it asks. In the desktop app or VS Code, change the mode with the mode selector by the prompt box. Switching before you paste the install prompt avoids the block.
 
 ## In Claude Code: run it with `!`
 
@@ -108,7 +112,7 @@ Site builders such as Lovable, GoDaddy Airo and Hostinger Horizons do not always
 
 ## The install stops at `ENOTFOUND registry.npmjs.org`
 
-That error comes from npm, before Patchstack is downloaded: the assistant's workspace cannot reach the npm registry. Some coding tools run commands in a sandbox with network access off. Run `npm ping` to check. In Codex CLI, set `network_access = true` under `[sandbox_workspace_write]` in `~/.codex/config.toml`, or approve the install to run outside the sandbox when Codex asks. Behind a company proxy or registry mirror, check `npm config get registry` in the same shell. Then run the install again.
+That error, or `EAI_AGAIN` for the same address, comes from npm, before Patchstack is downloaded: the assistant's workspace cannot reach the npm registry. Some coding tools run commands in a sandbox with network access off. Run `npm ping` to check. In Codex CLI, set `network_access = true` under `[sandbox_workspace_write]` in `~/.codex/config.toml`, or approve the install to run outside the sandbox when Codex asks. Behind a company proxy or registry mirror, check `npm config get registry` in the same shell. Then run the install again.
 
 ## Still stuck?
 

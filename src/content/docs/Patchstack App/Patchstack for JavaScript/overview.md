@@ -3,7 +3,7 @@ title: "Patchstack for JavaScript sites overview"
 excerpt: "How JavaScript and Node.js apps appear in the Patchstack App, and how they differ from WordPress sites."
 hidden: false
 createdAt: "Thu Aug 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Thu Aug 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 22 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 1
   label: "Patchstack for JavaScript overview"
@@ -62,13 +62,17 @@ Under the status card, **Live site activity** shows how often the site has been 
 
 The headline above the grid says when the site was last heard from and by which witness, and reads **Checking in** while the last check-in is under an hour old. The grid is the difference between a site with visitors and one somebody opened once: the status card can say the site was seen five minutes ago, but only the grid can say whether that was the first time this week or the four-hundredth. Check-ins are kept for 30 days.
 
-Under the grid, **Recent builds** lists each build that reported its packages this week, newest first: the environment Connect said it ran in, what decided a production label (the platform's own variables, an assumption from the project's builder, or `PATCHSTACK_ENVIRONMENT`), the build id, and whether a visitor's widget or Patchstack's own page read has since seen that build on the live site. That last column is the difference between a build and a deploy. Nothing in the list names a machine, a person, a path or a branch: Connect reports only the label and how it decided it.
+Under the grid, **Recent builds** lists each build that reported its packages this week, newest first: the environment Connect said it ran in, what decided a production label (the platform's own variables, an assumption from the project's builder, or `PATCHSTACK_ENVIRONMENT`), the build id, and whether a visitor's widget or Patchstack's own page read has since seen that build on the live site. That last column is the difference between a build and a deploy. A hosted builder's sandbox preview can keep reporting while it runs, without you building anything. Repeated sandbox reports of the same packages are listed as one row, although the **Builds** count above the grid can be higher than the number of rows. Nothing in the list names a machine, a person, a path or a branch: Connect reports only the label and how it decided it.
 
 Every status that is not the finished one names the next step. For a locally configured app that is: add `PATCHSTACK_API_KEY` to the hosting platform's environment, commit the generated changes, and deploy. Expand **What this is based on** to see every signal behind the verdict — a scan on a developer machine, a production build, the widget checking in from the live site, Patchstack's own fetch of the page — with where each came from and when.
 
 When a site moves — hosting from Netlify to Vercel, or builder from Lovable to GoDaddy — the move is recorded with both ends, the date and which witness saw it, and listed on the tab. The current platform alone would never say the site had changed.
 
 A deploy that was scanned before it went out, but not by the build that shipped it, still reads as **Deployed**: the build's fingerprint in the served page proves it. The next step then asks you to add `PATCHSTACK_API_KEY` to the hosting environment, so every future deploy reports its own build rather than relying on a scan made elsewhere.
+
+### Apps you only run on your own machine
+
+You do not have to deploy an app to have its dependencies checked. An app that only runs on your machine stays **Configured locally**: its packages and their vulnerabilities are listed, and they are updated when you install dependencies, build, or run `npx @patchstack/connect scan`. It never counts as deployed, so the Protection card does not show **Active**. There is nothing to fix unless you meant to publish the app.
 
 ## Connected, scanned, and synced
 
@@ -127,6 +131,10 @@ Under the status cards, the **Status** tab says when the app's guard last fetche
 
 A guard checks for new rules every few minutes, and the time is recorded at most every 15 minutes, or sooner when the number of rules changes. A line turns amber after 45 minutes without a fetch: the app may be stopped, asleep, or missing its credential. **Your app has not fetched protection rules from Patchstack yet** means no guard has asked so far.
 
+#### What the rule count means
+
+The number of rules is how many Patchstack handed to the app's guard: rules for the vulnerabilities in your packages, Live hardening rules and your own custom rules. You see it on the **Status** tab, on the **Protection** page, as **Rules delivered** in the Patchstack Connector, and as "protection rules from Patchstack" in the `setup` summary. It is not a count of vulnerabilities or of blocked attacks, and it does not by itself mean that those rules are blocking. An app with no server has no guard to hand rules to, so `setup` leaves the number out.
+
 Runtime protection on a production Patchstack for JavaScript app is a paid feature. See [The runtime guard](/getting-started/installing-patchstack/installing-on-javascript-node-projects/) for what `setup` installs and which frameworks are wired automatically.
 
 ### When protection shows as Active
@@ -141,7 +149,7 @@ Until the first publish, the widget opens on its **Sandbox** view. Its count rea
 
 The guard screens requests, so it needs a request path to sit on. Some apps have none, and the Status tab and the Protection card say so instead of offering protection:
 
-- **Not available for this app** — the app builds a static site (Eleventy, Gatsby, Docusaurus, VitePress, a SvelteKit site with the static adapter, and similar) and nothing in it receives a request. Dependency monitoring and the Patchstack Connector still apply; runtime protection does not. `setup` installs nothing for it on such a project, and `protect --check` reports the capability as not applicable rather than as failing. Protection becomes available if the app later gains a server or edge request path.
+- **Not available for this app** — the app builds a static site (Eleventy, Gatsby, Docusaurus, VitePress, a SvelteKit site with the static adapter, and similar) and nothing in it receives a request. Dependency monitoring and the Patchstack Connector still apply; runtime protection does not. `setup` installs nothing for it on such a project, and `protect --check` reports the capability as not applicable rather than as failing. Protection becomes available if the app later gains a server or edge request path. The Protection card on the **Overview** tab words this as **Not applicable**.
 - **Deploy first** — the app has not been deployed with Patchstack yet and protection is not on your plan. Protection is verified against a live site, so deploy, then enable it.
 
 The card names what the verdict is based on: the attack-surface map's analysis of the source where the app has reported one, otherwise the packages in its newest build.
