@@ -3,7 +3,7 @@ title: "Installing on JavaScript / Node.js projects"
 excerpt: "Connect a JavaScript or Node.js app to Patchstack with the official @patchstack/connect package — by pasting one prompt into your AI assistant, or with one command."
 hidden: false
 createdAt: "Tue Jul 14 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Wed Dec 02 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 22 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 7.3
   label: "JavaScript / Node.js projects"
@@ -20,7 +20,7 @@ Both run the same `setup` command and end with a link to your site's dashboard.
 
 ## Install with an AI assistant
 
-1. In the Patchstack App, go to **Sites**, click **Add site**, and select **AI-built** from the platform list.
+1. In the Patchstack App, go to **Sites**, click **Add site**. In the **Connect website** panel that opens, select **AI-built** from the platform list.
 2. Click **Copy prompt** and paste the message into your assistant's chat. The app's message carries a key, valid for 24 hours, that connects the site to your account, so the site shows up in **Sites** by itself.
 3. Wait for the assistant to finish. It shows the summary `setup` printed, including your dashboard link.
 4. Publish or deploy your app when you are ready. The assistant does not deploy for you, and your live site is covered only after you publish the build that contains these changes.
@@ -81,12 +81,12 @@ No signup or site ID is needed first. `setup` adds the package with the project'
 4. **Adds the Patchstack Connector** to your root page or layout, when run with `--widget`.
 5. **Installs the runtime guard** in your server code and checks that it is wired in. See [Runtime protection](#runtime-protection).
 6. **Uploads an attack-surface map** and fetches the protection rules for your app.
-7. **Adds scans to `package.json`:** one after each install, and one before and after each production build. Your existing build command is kept and dev scripts are not touched.
+7. **Adds scans to `package.json`:** one after each full install, and one before and after each production build. Adding a single package with npm or pnpm does not run the install scan, so run `npx @patchstack/connect scan` afterwards. Your existing build command is kept and dev scripts are not touched.
 8. **Prints a summary** of what worked, what still needs a manual step, and your dashboard link.
 
 `setup` never starts your app, runs a build, or deploys.
 
-It also saves a credential in `.patchstackrc.local.json` and adds that file to `.gitignore`. Do not commit it. For the published site, add the credential to your host as the `PATCHSTACK_API_KEY` secret; `npx @patchstack/connect go-live` shows the steps for your host.
+It also saves a credential in `.patchstackrc.local.json` and adds that file to `.gitignore` and `.vercelignore`. Do not commit it. The Vercel CLI uploads your project folder without reading `.gitignore`, so before running `npx vercel` on a project set up with an older version of Connect, check that `.vercelignore` lists the file. For the published site, add the credential to your host as the `PATCHSTACK_API_KEY` secret; `npx @patchstack/connect go-live` shows the steps for your host.
 
 To see what is set up and what is missing at any time, run `npx @patchstack/connect guide`. To print the dashboard link again, run `npx @patchstack/connect status`.
 
@@ -130,6 +130,7 @@ If the widget does not appear, see [Troubleshooting JS / Node.js](/getting-start
 - **A site with no server code has nothing to guard.** A client-only app gets dependency monitoring and the widget, and `setup` says that protection is limited.
 - **Restart a running app** after `setup`, so it loads the guard.
 - **To check the wiring,** run `npx @patchstack/connect protect --check`. It reads your source and does not run the app.
+- **In automated tests,** the guard still loads, and no setting removes it. To stop it blocking requests, or reporting the ones its rules match, during a test run, set both of these, for example `PATCHSTACK_MODE=dry-run PATCHSTACK_TELEMETRY=off npm test`. It may still fetch rules, so leave the line that registers the guard as `setup` wrote it rather than wrapping it in a test condition.
 
 ## Security and data handling
 
@@ -148,7 +149,7 @@ To see the dependency report before it is sent, run `npx @patchstack/connect sca
 **Written to your project**
 
 - `.patchstackrc.json` — site ID and settings. Commit it.
-- `.patchstackrc.local.json` — the credential. Kept out of git.
+- `.patchstackrc.local.json` — the credential. Kept out of git and out of Vercel CLI uploads.
 - The widget tag in your root page or layout.
 - The dependency and the scan entries in `package.json`.
 - The runtime guard in your server code.
