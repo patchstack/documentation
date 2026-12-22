@@ -72,11 +72,11 @@ A deploy that was scanned before it went out, but not by the build that shipped 
 
 ### Apps you only run on your own machine
 
-You do not have to deploy an app to have its dependencies checked. An app that only runs on your machine stays **Configured locally**: its packages and their vulnerabilities are listed, and they are updated when you install dependencies, build, or run `npx @patchstack/connect scan`. It never counts as deployed, so the Protection card does not show **Active**. There is nothing to fix unless you meant to publish the app.
+You do not have to deploy an app to have its dependencies checked. An app that only runs on your machine stays **Configured locally**: its packages and their vulnerabilities are listed, and they are updated by a full install (`npm install` with no package name), a build, or `npx @patchstack/connect scan`. Adding a single package with npm or pnpm does not send the new list, so run `scan` afterwards. It never counts as deployed, so the Protection card does not show **Active**. There is nothing to fix unless you meant to publish the app.
 
 ## Connected, scanned, and synced
 
-The site header shows **Last scan** — when Connect last sent a dependency manifest. This moves when you build or install dependencies, and it is how old the package data on the page is.
+The site header shows **Last scan** — when Connect last sent a dependency manifest. This moves when you build or run a full install (adding a single package with npm or pnpm does not move it), and it is how old the package data on the page is.
 
 Hover it and Patchstack also tells you when it last had any contact with the site, whenever that is much more recent than the scan. The two differ because Patchstack learns about a Patchstack for JavaScript site from more than one signal. Connect reports at build time. The Patchstack Connector in your served pages checks in when a visitor loads the site, which is how Patchstack knows the app is actually live and running the build you last reported. Patchstack also re-fetches the published page on a schedule to confirm the widget is still there.
 

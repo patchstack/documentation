@@ -81,7 +81,7 @@ No signup or site ID is needed first. `setup` adds the package with the project'
 4. **Adds the Patchstack Connector** to your root page or layout, when run with `--widget`.
 5. **Installs the runtime guard** in your server code and checks that it is wired in. See [Runtime protection](#runtime-protection).
 6. **Uploads an attack-surface map** and fetches the protection rules for your app.
-7. **Adds scans to `package.json`:** one after each install, and one before and after each production build. Your existing build command is kept and dev scripts are not touched.
+7. **Adds scans to `package.json`:** one after each full install, and one before and after each production build. Adding a single package with npm or pnpm does not run the install scan, so run `npx @patchstack/connect scan` afterwards. Your existing build command is kept and dev scripts are not touched.
 8. **Prints a summary** of what worked, what still needs a manual step, and your dashboard link.
 
 `setup` never starts your app, runs a build, or deploys.
