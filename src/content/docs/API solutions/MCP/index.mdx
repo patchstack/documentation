@@ -77,7 +77,7 @@ Using another app? See the steps for each app in [Connect your AI app](#setup).
 
 </div>
 
-Your app picks the [tool](#tools) that fits the question.
+Your app picks the [tool](#tools) that fits the question. For common jobs, you can also start a ready-made [prompt](#prompts).
 
 <span id="setup"></span>
 
@@ -406,6 +406,50 @@ All tools here only read, except the four marked as changing your account.
 | `patchstack_send_feedback` | Sends your feedback about the MCP server to the Patchstack team, such as an answer that looks wrong or an idea. The app only sends it when you ask or agree, and the team does not reply through it. |
 
 Site tools accept a site URL or a site ID. `patchstack_get_site_status` and `patchstack_get_site_vulnerabilities` also accept the site UUID, and `patchstack_onboard_app`, `patchstack_check_site_exists` and `patchstack_add_site` take it too. When an app was set up with `@patchstack/connect`, the UUID is the `siteUuid` in its `.patchstackrc.json`, and using it keeps the app from being added a second time. `patchstack_remove_site` takes site IDs only. The app only changes your account when you ask it to. `patchstack_connect_wp_site` does not run the install command for you, and the license key never goes into the chat. You copy it from the Patchstack app.
+
+## Prompts
+
+A prompt is a ready-made request that you start yourself. It tells your AI app what to check and how to report it. Not every app supports MCP prompts. If yours does not, ask in your own words.
+
+| Prompt | What it does |
+|---|---|
+| `security-review` | Reviews WordPress plugins and themes for known vulnerabilities and suggests what to fix first. Have your plugin and theme lists ready, for example the output of `wp plugin list --format=json`. |
+| `npm-security-review` | Reviews the npm packages in your project's `package.json` and suggests fixes. |
+| `composer-security-review` | Reviews the dependencies in your project's `composer.json`, with a focus on WordPress plugins and themes. |
+| `upgrade-plan` | Plans the order of WordPress updates that fix vulnerabilities, with testing and rollback steps. |
+| `extract-dependencies` | Explains how to shrink a large `composer.lock` or `package-lock.json` into a short dependency list that the check tools accept. It does not run a check. |
+| `register-app` | Adds an AI-built app to your account, or finds it if it is already there, and checks its dependencies. It needs a paid plan (Builder or above), and write access to add a new app. <Badge text="Changes your account" variant="caution" /> |
+
+### Prompt arguments
+
+All arguments are optional.
+
+| Prompt | Arguments, in order |
+|---|---|
+| `security-review` | `context`: `site-audit` (default), `pre-deployment` or `incident-response`<br />`severity_threshold` |
+| `npm-security-review` | `context`: `development` (default), `ci-cd`, `pre-deployment` or `audit`<br />`severity_threshold`<br />`include_dev_dependencies`: `true` or `false` (default) |
+| `composer-security-review` | `context`: `development` (default), `ci-cd`, `pre-deployment` or `audit`<br />`severity_threshold`<br />`include_dev_dependencies`: `true` or `false` (default) |
+| `upgrade-plan` | `approach`: `conservative`, `moderate` (default) or `aggressive`<br />`downtime_tolerance`: `none`, `minimal` (default) or `flexible` |
+| `extract-dependencies` | `file_type`: `composer-lock`, `package-lock` or `both` (default)<br />`include_dev`: `true` or `false` (default) |
+| `register-app` | `app_type`: `bolt`, `bolt-diy`, `lovable`, `v0`, `hostinger-horizons`, `replit`, `dyad` or `generic` (default)<br />`project_url`: the address of your app |
+
+`severity_threshold` is `critical`, `high`, `medium` (default) or `low`. Arguments shape the instructions your app gets. They are not a strict filter on the results.
+
+### Start a prompt
+
+In Claude Code, type `/` and pick the prompt from the list. You can also type its full command:
+
+```text
+/mcp__patchstack__security-review
+```
+
+To set arguments, add the values after the command, separated by spaces, in the order shown in the arguments table:
+
+```text
+/mcp__patchstack__npm-security-review pre-deployment high
+```
+
+These commands assume you named the server `patchstack`, as in [Quick start](#quick-start). Other apps list prompts in their own way, so check your app's help.
 
 ## Limits and plans
 
