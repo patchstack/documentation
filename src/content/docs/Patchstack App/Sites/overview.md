@@ -38,7 +38,7 @@ The tabs above the table filter the list. A site can appear under more than one 
 
 - **All** — every site you can see.
 - **Unresponsive** — sites Patchstack has lost: nothing heard from them for 3 days. A WordPress site whose last sync could not reach the plugin is listed after 24 hours. A site that is only **delayed** (quiet for between 1 and 3 days) is not listed here.
-- **Not synced yet** — sites that have never reported to Patchstack. They are not counted as unresponsive.
+- **Not synced yet** — sites that have never reported to Patchstack. They are not counted as unresponsive. Static sites never report in, so they are listed in neither tab.
 - **Vulnerable** — sites carrying a medium or high vulnerability that no RapidMitigate rule is currently holding off. Unresponsive sites are left out, because their vulnerability data is stale.
 - **Outdated** — sites with outdated software. The same set the dashboard counts under Outdated.
 - **Protected** — sites where a RapidMitigate rule is currently holding off at least one active vulnerability. A protected site with nothing to hold off is not listed here; the **Protection** column is where you see whether protection is on.
