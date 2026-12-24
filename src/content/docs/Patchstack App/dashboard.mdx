@@ -179,7 +179,7 @@ The **Websites** card counts every site on your account once and puts each one i
 - **Vulnerable** — the site has an exploitable vulnerability (medium or high patch priority) that no RapidMitigate rule is holding off yet. Update the affected software to close the gap. Protection can still be active on such a site: the card is telling you there is something protection cannot cover on its own.
 - **Unresponsive** — Patchstack has not heard from the site recently, so its vulnerability data cannot be trusted. Check that the Patchstack plugin is installed and connected.
 - **At risk** — nothing exploitable is standing against the site, but protection is not on for it either.
-- **Not deployed yet** — a JavaScript app with nothing live yet. No visitor can reach it, so it is not counted as protected or at risk. An app with an exploitable vulnerability that nothing is holding off still counts as Vulnerable. The row appears only when you have such an app.
+- **Not deployed yet** — a JavaScript app with nothing live yet. No visitor can reach it, so it is not counted as protected or at risk. An app with an exploitable vulnerability that nothing is holding off still counts as Vulnerable. An app that reads **Protected in preview** on its own page is not counted here. The row appears only when you have such an app.
 
 Low patch priority findings do not make a site Vulnerable. They are not expected to be exploited and never receive a RapidMitigate rule, so they only appear in the Vulnerabilities section.
 
