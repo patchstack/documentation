@@ -11,7 +11,7 @@ sidebar:
 
 **Deploy history** turns the manifests your builds report into a changelog: for each build, what it added, what it removed, what changed version, and whether anything it brought in was already known to be vulnerable.
 
-You find it on the app's **Activity** tab.
+You find it on the app's **Activity** tab. For apps built in a hosted builder, such as Lovable or Bolt, the tab calls it **Publish history**.
 
 The [Packages](/patchstack-app/patchstack-for-javascript/packages/) tab answers "what is installed now". It cannot answer "when did this arrive" — which is the question that matters when an app's dependencies were chosen by an AI coding tool rather than picked deliberately.
 

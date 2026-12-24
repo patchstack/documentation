@@ -42,6 +42,8 @@ Hardening and Users are WordPress-only and do not appear. The Activity tab exist
 
 The **Status** tab shows where the app is in its life, from set up to protected, and what that verdict rests on. The chip beside the site name is its short form and links to it, so the Overview stays a dashboard.
 
+Apps built in a hosted builder, such as Lovable, Bolt, v0 or Replit, say **publish** where this page says **deploy**: **Published**, **Needs publishing**, **Not published yet** and **Publish first**, for example. An app whose builder Patchstack does not know also says publish until something is live, unless it has only run on a developer's machine.
+
 The headline is one of:
 
 - **Configured locally** — Patchstack is set up in the app's working tree and its packages were scanned on a developer's machine. Nothing has been deployed with it yet. This is what a fresh `setup` produces, and it is not a connected site: nothing is live.
