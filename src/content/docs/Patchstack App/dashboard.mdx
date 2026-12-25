@@ -173,13 +173,14 @@ By moving the cursor on the graph, you can see the number of attacks by day.
 
 ## Websites
 
-The **Websites** card counts every site on your account once and puts each one in a single status, so the bar and the rows under it always add up to your total number of sites.
+The **Websites** card counts every site on your account once and puts each one in a single status in the bar. **Unresponsive** and **Not synced yet** are a closer look at some of those same sites.
 
 - **Protected** — protection is on for the site, and every exploitable vulnerability on it has either been updated away or is covered by a RapidMitigate rule.
 - **Vulnerable** — the site has an exploitable vulnerability (medium or high patch priority) that no RapidMitigate rule is holding off yet. Update the affected software to close the gap. Protection can still be active on such a site: the card is telling you there is something protection cannot cover on its own.
-- **Unresponsive** — Patchstack has not heard from the site recently, so its vulnerability data cannot be trusted. Check that the Patchstack plugin is installed and connected.
+- **Unresponsive** — Patchstack has not heard from the site for 3 days (24 hours when the last sync could not reach the plugin), so its vulnerability data cannot be trusted. Check that the Patchstack plugin is installed and connected. These sites are also counted in At risk.
 - **At risk** — nothing exploitable is standing against the site, but protection is not on for it either.
 - **Not deployed yet** — a JavaScript app with nothing live yet. No visitor can reach it, so it is not counted as protected or at risk. An app with an exploitable vulnerability that nothing is holding off still counts as Vulnerable. The row appears only when you have such an app.
+- **Not synced yet** — the site has never reported to Patchstack. It is also counted in one of the statuses above, so it does not add to the total. The row appears only when you have such a site. Static sites never report in, so they are counted in neither **Unresponsive** nor this row.
 
 Low patch priority findings do not make a site Vulnerable. They are not expected to be exploited and never receive a RapidMitigate rule, so they only appear in the Vulnerabilities section.
 

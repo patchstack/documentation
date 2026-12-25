@@ -37,8 +37,9 @@ Let's go through some more important table columns to explain the data shown.
 The tabs above the table filter the list. A site can appear under more than one tab at the same time, so the tab numbers do not add up to your total number of sites.
 
 - **All** — every site you can see.
-- **Unresponsive** — sites Patchstack has not heard from in the last 24 hours. This covers both sites that are merely delayed and sites that have stopped answering altogether, because in each case the most recent attempt to reach them got nowhere.
-- **Vulnerable** — sites carrying a medium or high vulnerability that no RapidMitigate rule is currently holding off. Out-of-sync sites are left out, because their vulnerability data is stale; they are in **Unresponsive**.
+- **Unresponsive** — sites Patchstack has lost: nothing heard from them for 3 days. A WordPress site whose last sync could not reach the plugin is listed after 24 hours. A site that is only **delayed** (quiet for between 1 and 3 days) is not listed here.
+- **Not synced yet** — sites that have never reported to Patchstack. They are not counted as unresponsive. Static sites never report in, so they are listed in neither tab.
+- **Vulnerable** — sites carrying a medium or high vulnerability that no RapidMitigate rule is currently holding off. Unresponsive sites are left out, because their vulnerability data is stale.
 - **Outdated** — sites with outdated software. The same set the dashboard counts under Outdated.
 - **Protected** — sites where a RapidMitigate rule is currently holding off at least one active vulnerability. A protected site with nothing to hold off is not listed here; the **Protection** column is where you see whether protection is on.
 - **Threats blocked** — sites whose firewall has blocked attacks.
@@ -49,7 +50,7 @@ A site normally reports in on its own every few hours. When one falls behind, yo
 
 - **One site** — open the **Action** menu at the end of its row and choose **Retry sync**.
 - **Some sites** — tick their checkboxes and click **Retry sync** in the bar above the table.
-- **Every site that is behind** — click **Retry sync** next to the status tabs. The number on the button is the number of sites in the **Unresponsive** tab, and the retry covers all of them, not only the ones on the page you are looking at.
+- **Every unresponsive site** — click **Retry sync** next to the status tabs. The number on the button is the number of sites in the **Unresponsive** tab, and the retry covers all of them, not only the ones on the page you are looking at. Sites under **Not synced yet** are not included; retry them from their row or by ticking them.
 
 Retrying many sites runs in the background, so you can leave the page while it works. While it runs, the button shows how many sites have been reached so far, and a message tells you how many sites were asked to sync once it is done.
 
