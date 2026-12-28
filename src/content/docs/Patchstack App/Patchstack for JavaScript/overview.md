@@ -141,9 +141,14 @@ Runtime protection on a production Patchstack for JavaScript app is a paid featu
 
 ### When protection shows as Active
 
-The Protection card and the widget show **Active** only when protection is on for the site *and* the app is deployed. Deployed means Patchstack has either seen the live site or had the production build reported by your hosting platform. A build scanned on your own machine (the *local machine* environment, shown as **Configured locally**) or only built as a preview (*sandbox*) is not live, so there is nothing yet for the guard to protect. Visits from `localhost` and other addresses only your machine can reach never count as the live site.
+The Protection card and the widget show **Active** (on an app's card, **Protection active**) only for a live app: protection is on for the site and Patchstack has seen the live app. A build scanned on your own machine (the *local machine* environment, shown as **Configured locally**) or only built as a preview (*sandbox*) is not live. Visits from `localhost` and other addresses only your machine can reach never count as the live site.
 
-While the app is not deployed yet, the Protection card shows **Starts on deploy** and the widget shows **Pending**, in gray rather than red: nothing is live, so nothing is exposed. If your plan includes protection, it starts on its own once the app is deployed to production; there is nothing to switch on.
+Before that, what you see depends on the guard:
+
+- **Protected in preview** — protection is on your plan and the app's guard has fetched its rules in the last three hours, for example in your builder's preview. Your live app is not covered yet: publish (or deploy) to protect it. If your build has reported that it went live and Patchstack has not seen it, the card says so instead.
+- **Waiting for publish** or **Waiting for deployment** — no guard is running yet. The card is gray rather than red: nothing is live, so nothing is exposed. The widget shows **Not published** or **Not deployed**.
+
+If your plan includes protection, it starts on its own once the app is live; there is nothing to switch on. "Protected in preview" does not mean that every vulnerability on the app has a rule.
 
 Until the first publish, the widget opens on its **Sandbox** view. Its count reads "Current version has N exploitable vulnerabilities": these are what the build already carries, not something Patchstack or publishing adds.
 
