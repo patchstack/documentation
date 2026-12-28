@@ -32,7 +32,7 @@ A Patchstack for JavaScript site gets a smaller set of tabs than a WordPress sit
 | **Overview** | Whether protection is active, the vulnerabilities found in this app's dependencies, and how many packages are installed. |
 | **[Packages](/patchstack-app/patchstack-for-javascript/packages/)** | Every npm package the app has installed, which are vulnerable, and how close each vulnerability is to code the app actually runs. |
 | **Activity** | The app's [deploy history](/patchstack-app/patchstack-for-javascript/deploy-history/): what each build changed about the installed packages, and whether it brought in anything already known to be vulnerable. |
-| **[Attack surface](/patchstack-app/patchstack-for-javascript/attack-surface/)** | The app's entry points, the inputs they read, and where those inputs can reach. Populated only if you run `map --upload`. |
+| **[Attack surface](/patchstack-app/patchstack-for-javascript/attack-surface/)** | The app's entry points, the inputs they read, and where those inputs can reach. Populated by the map that `setup` and production builds upload. |
 | **Protection** | Rules protecting the app's vulnerable packages at runtime, and what they have matched. |
 | **Settings** | Site name, group, and removal. |
 
