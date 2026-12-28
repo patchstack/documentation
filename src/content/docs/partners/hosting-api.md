@@ -86,7 +86,7 @@ JSON response example can be found below.
 }
 ```
 
-trial_used → true when this Patchstack account has had a free trial of any paid plan before. A returning account gets a 3-day trial instead of 30 days. It is tied to the account (its email), not to a domain: an account with 20 sites gets one trial, and a new email starts with `false`. Trial history starts on 25 November 2026. Accounts on a paid plan that day, including ones you set to premium, were counted as having had a trial and show `true`. Accounts that left a paid plan before that day show `false`.
+trial_used → true when this Patchstack account has had a free trial of any paid plan before. A returning account gets a 3-day trial instead of 30 days. It is tied to the account (its email), not to a domain: an account with 20 sites gets one trial, and a new email starts with `false`. Trial history starts on 25 November 2026. Accounts that were paying Patchstack for a plan that day were counted as having had a trial and show `true`. Setting an account to premium through this API does not count as a trial, so an account that only ever had premium from you shows `false`. Accounts that left a paid plan before that day show `false`.
 
 #### POST /user/{userid}/edit
 
