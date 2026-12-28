@@ -71,3 +71,20 @@ Individual rows say the same thing: a component covered by a mitigation rule sho
 
 **Mitigated is not fixed.** A mitigation rule blocks attempts to exploit the vulnerability. The vulnerable version is still installed, and updating it is still the permanent fix.
 
+## Download the list as an SBOM
+
+A software bill of materials (SBOM) lists every package a site runs on, with the exact version of each one. Customers and compliance frameworks such as SOC 2 and ISO 27001 ask for it by name, and it is the quickest way to check whether a newly reported vulnerability affects you.
+
+To download it for a WordPress or Drupal site:
+
+1. Open the site and choose **Export reports** at the top of the page
+2. Choose **SBOM**
+3. Click **Download SBOM**
+
+The file is [CycloneDX](https://cyclonedx.org/) 1.6 JSON, a standard format that compliance and scanning tools can import. It holds everything on the **Packages** tab: the WordPress or Drupal core, every plugin, theme and module, including inactive ones, and the PHP and database versions.
+
+- The versions are those of the last sync. The popup says when that was. If something changed since, re-sync the site first.
+- Libraries bundled inside a plugin or theme are not listed separately.
+- Accounts on the Builder plan don't have SBOM downloads.
+
+For JavaScript apps, see [exporting the list of an app](/patchstack-app/patchstack-for-javascript/packages/#exporting-the-list-sbom).
