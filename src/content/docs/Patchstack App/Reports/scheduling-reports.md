@@ -7,7 +7,7 @@ metadata:
   image: []
   robots: "index"
 createdAt: "Tue Mar 07 2023 11:15:15 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Mon Dec 28 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 6.2
 ---
@@ -52,3 +52,7 @@ You will see a popup as such (note that the screenshot contains some settings fo
 If you are an **Enterprise plan user**, you can toggle the switches in order to customize the data shown on the PDF reports. Also, it is possible to upload the customer logo, so it will be shown on the reports.
 
 After making the changes, click on **Save** button at the top right corner.
+
+## Activity exports
+
+The **Scheduled reports** tab also lists the exports of a site's activity, with the type **Activity**. You can pause, edit or delete them there. To add one, open the site's **Activity** page and click **Export**. See [Exporting activity](/patchstack-app/site-dashboard/activity/#exporting-activity).

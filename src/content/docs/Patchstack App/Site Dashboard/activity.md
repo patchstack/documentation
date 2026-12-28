@@ -1,35 +1,70 @@
 ---
 title: "Activity"
 
-excerpt: "See all the basic activity about your WordPress site"
+excerpt: "See what happened on a site in one list, and export it as a CSV file"
 hidden: false
 createdAt: "Mon Aug 08 2022 13:05:55 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Thu Nov 12 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Mon Dec 28 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 3.4
 ---
-_Activity log is accessible for all Patchstack users._  
-**This feature available for WordPress sites only.**
+The **Activity** page shows what happened on a site in one list, newest first. To open it, go to **Sites** > **yourdomain.com** > **Activity** in Patchstack App.
 
-To view your site's activity log, navigate to **Sites** > **yourdomain.com** > **Activity** in Patchstack App.
+## What is on the list
 
+| Group | WordPress and Drupal sites | JavaScript apps |
+|-------|----------------------------|-----------------|
+| **Vulnerabilities** | Detected, mitigated, resolved | The same |
+| **Threats blocked** | RapidMitigate, community IP, hardening, custom rules | The same |
+| **Packages** | Installed, updated, downgraded, removed, activated, deactivated | Installed, updated, downgraded and removed, listed under the [build](/patchstack-app/patchstack-for-javascript/deploy-history/) that changed them |
+| **Users** | Logins, failed logins, users created, updated and deleted, password resets | Not recorded |
+| **Content** | Posts, media, settings, comments | Not recorded |
 
-![](@images/patchstack-site-activity.png)
+Users and content come from the activity log of the WordPress plugin. They are empty on a site without that plugin, and while the log is switched off.
 
-Patchstack activity log displays a large number of events that occur on your WordPress site. The **Activity** page shows events from the last 12 months (24 months on Enterprise).
+Each entry says when it happened, what it was about, who or what did it, and where it came from. IP addresses are shortened. Hover over one to see the full address and the country.
 
-We keep your site's activity log data while the site is in your Patchstack account. When you remove the site or delete your Patchstack account, its activity log data is deleted too.
+Package changes on WordPress and Drupal sites are listed from the day Patchstack started recording them. Earlier ones are missing. A change made outside Patchstack is noticed at the next sync, so its time can be later than the change itself.
 
-On the **Activity** page, you can:
+## Finding an entry
+
+- Click a group to show or hide it, or open its menu to pick single kinds. **Content** is off until you turn it on, because edits and comments can bury everything else on a busy site.
+- Pick a period.
+- Search for a rule, a package or a user name.
+
+The list goes back 10,000 entries. To see older ones, pick an earlier period.
+
+Blocked threats, users and content go back 12 months, or 24 months on Enterprise. We keep your site's activity while the site is in your Patchstack account. When you remove the site or delete your account, its activity is deleted too.
+
+## Choosing what WordPress logs
+
+On a WordPress site, click **Logging** to choose what the plugin records:
 
 1. Enable / disable the activity log  
-   _Disabling the activity log is useful, when your site has a lot of activity. For example, the activity log database may become too large on dropshipping ecommerce sites, where huge amounts of products are being constantly imported. On such sites, we recommend disabling the activity logs._
+   _Disabling it helps on sites with a lot of activity, such as a shop that imports thousands of products. The log in the site's database can otherwise become too large._
 2. Enable / disable logging the failed logins  
    _The legacy failed-login setting is retained for compatibility. In the current plugin, failed-login audit events follow the main activity logger; this switch does not control login-ban enforcement._
 3. Enable / disable uploading the failed login logs to Patchstack  
-   _This will sync the failed login entries from WordPress activity logs database to Patchstack App logs_
-4. See, what sort of activities have been done on the site.
-5. Search for activities by username or IP addresses
+   _This sends the failed logins from the site to Patchstack App._
+
+The switches are read from the site itself, so it has to be reachable.
+
+## Exporting activity
+
+Click **Export** to get the activity of the site as a CSV file, which opens in Excel, Google Sheets and similar programs.
+
+- **Download now** saves the file to your computer.
+- **Save schedule** sends it by email: once, every week, every month, or every so many days. Each email covers the days since the one before it.
+
+Under **Send to** you can pick people who have access to the site, and add other addresses, such as your client's. Up to 10 people can receive one export, and a site can have 10 exports. Someone who loses access to the site stops receiving it. An address you typed keeps receiving it until you take it off.
+
+Under **Include** you choose which entries are in the file. **Mask IP addresses** shortens them, and is on unless you turn it off.
+
+A file holds up to 50,000 entries. If there are more, the oldest are left out and the last line says so.
+
+To change, pause or delete a scheduled export, open the site's **Activity** page or go to [**Reports** > **Scheduled reports**](/patchstack-app/reports/scheduling-reports/).
+
+An export stops being sent when the person who last saved it loses access to the site.
 
 ## Local logging and login bans
 
