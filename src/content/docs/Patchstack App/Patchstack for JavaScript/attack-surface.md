@@ -15,13 +15,13 @@ It is the input to two things you see elsewhere — the reachability verdicts on
 
 ## Uploading a map
 
-This tab is empty until you upload a map. Unlike the dependency scan, it is not part of `setup` and never runs on its own — it sends a structural description of your app, so it is an explicit choice:
+This tab is empty until a map is uploaded. `setup` uploads one, and the build hooks it adds upload a new one before each production build. To upload one yourself:
 
 ```bash
 npx @patchstack/connect map --upload
 ```
 
-Run it at build time, in the environment you want described. Without `--upload` the command prints the map as JSON instead, so you can see exactly what would be sent before sending anything.
+Without `--upload` the command prints the map as JSON instead, so you can see exactly what would be sent before sending anything.
 
 The analysis uses your project's own TypeScript and reads source only. No source code leaves the machine — what is uploaded is the structure it found: routes, input names, the kinds of operation reachable from them.
 
