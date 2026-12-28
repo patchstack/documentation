@@ -20,7 +20,7 @@ The **Activity** page shows what happened on a site in one list, newest first. T
 | **Users** | Logins, failed logins, users created, updated and deleted, password resets | Not recorded |
 | **Content** | Posts, media, settings, comments | Not recorded |
 
-Users and content come from the activity log of the WordPress plugin. They are empty on a site without that plugin, and while the log is switched off.
+Users and content come from the activity log of the WordPress plugin. They are empty on a site without that plugin, and while the log is switched off. Their times are shown as the site logged them, in the site's own time zone.
 
 Each entry says when it happened, what it was about, who or what did it, and where it came from. IP addresses are shortened. Hover over one to see the full address and the country.
 
@@ -56,7 +56,9 @@ Click **Export** to get the activity of the site as a CSV file, which opens in E
 - **Download now** saves the file to your computer.
 - **Save schedule** sends it by email: once, every week, every month, or every so many days. Each email covers the days since the one before it.
 
-Under **Send to** you can pick people who have access to the site, and add other addresses, such as your client's. Up to 10 people can receive one export, and a site can have 10 exports. Someone who loses access to the site stops receiving it. An address you typed keeps receiving it until you take it off.
+Under **Send to** you can pick people who have access to the site, and add other addresses, such as your client's. Only the account owner and admins can pick other people from the list. Up to 10 people can receive one export, and a site can have 10 exports. Someone who loses access to the site stops receiving it.
+
+An address you typed keeps receiving the export until you take it off, or until its owner clicks **Stop them** in the email. After that, the address can't be added to any activity export of your account again. An account can send a limited number of these emails to typed addresses per day: 10 for each site, and at least 50.
 
 Under **Include** you choose which entries are in the file. **Mask IP addresses** shortens them, and is on unless you turn it off.
 
@@ -64,7 +66,7 @@ A file holds up to 50,000 entries. If there are more, the oldest are left out an
 
 To change, pause or delete a scheduled export, open the site's **Activity** page or go to [**Reports** > **Scheduled reports**](/patchstack-app/reports/scheduling-reports/).
 
-An export stops being sent when the person who last saved it loses access to the site.
+An export stops when the person who last saved it loses access to the site or is removed from the team. The app marks it as stopped. To start it again, switch it on or save it, and it continues under your name.
 
 ## Local logging and login bans
 
