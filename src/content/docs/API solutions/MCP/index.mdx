@@ -405,7 +405,7 @@ All tools here only read, except the four marked as changing your account.
 | `patchstack_search_docs` | Searches the Patchstack documentation and product pages, and returns the best-matching sections with their page links. It never changes your account. |
 | `patchstack_send_feedback` | Sends your feedback about the MCP server to the Patchstack team, such as an answer that looks wrong or an idea. The app only sends it when you ask or agree, and the team does not reply through it. |
 
-Site tools accept a site URL or a site ID. `patchstack_get_site_status` and `patchstack_get_site_vulnerabilities` also accept the site UUID, and `patchstack_onboard_app`, `patchstack_check_site_exists` and `patchstack_add_site` take it too. When an app was set up with `@patchstack/connect`, the UUID is the `siteUuid` in its `.patchstackrc.json`, and using it keeps the app from being added a second time. `patchstack_remove_site` takes site IDs only. The app only changes your account when you ask it to. `patchstack_connect_wp_site` does not run the install command for you, and the license key never goes into the chat. You copy it from the Patchstack app.
+Site tools accept a site URL or a site ID. `patchstack_get_site_status` and `patchstack_get_site_vulnerabilities` also accept the site UUID, and `patchstack_onboard_app`, `patchstack_check_site_exists` and `patchstack_add_site` take it too. When an app was set up with `@patchstack/connect`, the UUID is the `siteUuid` in its `.patchstackrc.json`, and using it keeps the app from being added a second time. `patchstack_onboard_app` refuses local addresses such as `localhost`, and example addresses. If your app is not deployed yet, say so: it is added without an address. Your AI app then saves the site ID in a `patchstack.json` file in your project. Keep that file, because the next check uses it to find the same app. `patchstack_remove_site` takes site IDs only. The app only changes your account when you ask it to. `patchstack_connect_wp_site` does not run the install command for you, and the license key never goes into the chat. You copy it from the Patchstack app.
 
 ## Prompts
 
@@ -431,7 +431,7 @@ All arguments are optional.
 | `composer-security-review` | `context`: `development` (default), `ci-cd`, `pre-deployment` or `audit`<br />`severity_threshold`<br />`include_dev_dependencies`: `true` or `false` (default) |
 | `upgrade-plan` | `approach`: `conservative`, `moderate` (default) or `aggressive`<br />`downtime_tolerance`: `none`, `minimal` (default) or `flexible` |
 | `extract-dependencies` | `file_type`: `composer-lock`, `package-lock` or `both` (default)<br />`include_dev`: `true` or `false` (default) |
-| `register-app` | `app_type`: `bolt`, `bolt-diy`, `lovable`, `v0`, `hostinger-horizons`, `replit`, `dyad` or `generic` (default)<br />`project_url`: the address of your app |
+| `register-app` | `app_type`: `bolt`, `bolt-diy`, `lovable`, `v0`, `hostinger-horizons`, `replit`, `dyad` or `generic` (default)<br />`project_url`: the address your app is deployed at. Leave it out if the app is not deployed yet |
 
 `severity_threshold` is `critical`, `high`, `medium` (default) or `low`. Arguments shape the instructions your app gets. They are not a strict filter on the results.
 
