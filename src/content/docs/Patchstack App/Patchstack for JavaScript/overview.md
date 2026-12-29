@@ -80,13 +80,24 @@ You do not have to deploy an app to have its dependencies checked. An app that o
 
 The site header shows **Last scan** — when Connect last sent a dependency manifest. This moves when you build or run a full install (adding a single package with npm or pnpm does not move it), and it is how old the package data on the page is.
 
-Hover it and Patchstack also tells you when it last had any contact with the site, whenever that is much more recent than the scan. The two differ because Patchstack learns about a Patchstack for JavaScript site from more than one signal. Connect reports at build time. The Patchstack Connector in your served pages checks in when a visitor loads the site, which is how Patchstack knows the app is actually live and running the build you last reported. Patchstack also re-fetches the published page on a schedule to confirm the widget is still there.
+Hover it and Patchstack also tells you when it last had any contact with the site, whenever that is much more recent than the scan. The two differ because Patchstack learns about a Patchstack for JavaScript site from more than one signal. Connect reports at build time. The Patchstack Connector in your served pages checks in when a visitor loads the site, which is how Patchstack knows the app is actually live and running the build you last reported. Patchstack also re-fetches the published page on a schedule to confirm the widget is still there. And where runtime protection runs on the app's server, the running app fetches its protection rules every few minutes.
 
 An app that builds rarely but gets traffic will show an old scan time and recent contact. That is normal, not a fault.
 
 Because the widget check-in runs in a public page, Patchstack treats it as corroboration rather than proof — a site's connection status is derived from what can be verified, not from the check-in alone. What makes a check-in verifiable is the build fingerprint it carries: when that matches the build Connect last reported, it says a real browser loaded a page from that build, and Patchstack counts the app as connected even if its own re-fetch of the page came back with nothing recognizable.
 
 That happens more often than you might expect. Patchstack's re-fetch reads the HTML the server sends, so on an app that renders its markup in the browser — most React and Vue projects, and the default on the sandbox domains builders serve previews from — there is nothing in that HTML for it to find. The check-in from inside the page is the signal that settles it, and it arrives on its own whenever the site is loaded. You should not have to press anything to keep an app that is running and reporting from reading as out of sync.
+
+### Apps with few or no visitors
+
+An API, an internal tool or a new app can go days without a visitor. If runtime protection runs on its server, that does not make it **Unresponsive**: each time the running app fetches its protection rules, Patchstack counts it as contact.
+
+Two things to know:
+
+- Fetching rules keeps an app connected, but does not connect it the first time. Patchstack must first have heard from the app another way, such as a build reporting its packages.
+- If the app fetches rules with its site key, the fetch counts only when it comes from a build Patchstack has seen live or received as a production build. A developer's machine can hold the same key, so running the app locally does not keep the live app connected.
+
+An app without runtime protection on its server still relies on builds, visitors and the scheduled page fetch. If it has none of those for 3 days, it reads as **Unresponsive**.
 
 ## When the site was last deployed
 
