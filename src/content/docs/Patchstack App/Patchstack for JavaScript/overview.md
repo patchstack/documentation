@@ -34,7 +34,7 @@ A Patchstack for JavaScript site gets a smaller set of tabs than a WordPress sit
 | **Activity** | The app's [deploy history](/patchstack-app/patchstack-for-javascript/deploy-history/): what each build changed about the installed packages, and whether it brought in anything already known to be vulnerable. |
 | **[Attack surface](/patchstack-app/patchstack-for-javascript/attack-surface/)** | The app's entry points, the inputs they read, and where those inputs can reach. Populated by the map that `setup` and production builds upload. |
 | **Protection** | Rules protecting the app's vulnerable packages at runtime, and what they have matched. |
-| **Settings** | Site name, group, and removal. |
+| **Settings** | Site name, group, uninstall steps, and removal. |
 
 Hardening and Users are WordPress-only and do not appear. The Activity tab exists for both, but shows different things: a WordPress site's activity log, or a Patchstack for JavaScript app's deploy history. Reports currently cover WordPress sites; a Patchstack for JavaScript site's security-report page hides the sections that do not apply.
 
@@ -162,6 +162,8 @@ The guard screens requests, so it needs a request path to sit on. Some apps have
 The card names what the verdict is based on: the attack-surface map's analysis of the source where the app has reported one, otherwise the packages in its newest build.
 
 ## Removing a site
+
+The **Settings** tab has a **Remove Patchstack from this app** card that links to the [uninstall steps](https://app.patchstack.com/uninstall), with a message you can paste to your AI assistant.
 
 Run `npx @patchstack/connect uninstall` in the project before deleting anything locally — it needs the site's credential, so it has to run while that credential still exists. A claimed site is flagged for you to confirm in the dashboard; an unclaimed one is deleted outright.
 
