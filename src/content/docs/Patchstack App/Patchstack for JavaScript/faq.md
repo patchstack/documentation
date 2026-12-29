@@ -25,7 +25,7 @@ No. Your build command and dev scripts stay the same. `setup` does edit your pro
 
 ### Do you need access to my CI/CD pipeline?
 
-No. The scans are part of your `package.json` scripts, so your pipeline runs them as part of the normal build. Patchstack never needs credentials to your CI/CD. You add one secret to your host yourself, `PATCHSTACK_API_KEY`.
+No. The scans are part of your `package.json` scripts, so your pipeline runs them as part of the normal build. Patchstack never needs credentials to your CI/CD. On a host you manage, you add one secret yourself, `PATCHSTACK_API_KEY`. Lovable, Replit, Bolt and similar builders need no key.
 
 ### Do you support Python, Rust, Go, PHP or Laravel?
 

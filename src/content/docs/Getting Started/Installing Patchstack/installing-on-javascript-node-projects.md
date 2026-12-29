@@ -104,7 +104,7 @@ This suits a project whose npm packages are only build tools, such as a WordPres
 
 `setup` never starts your app, runs a build, or deploys.
 
-It also saves a credential in `.patchstackrc.local.json` and adds that file to `.gitignore` and `.vercelignore`. Do not commit it. The Vercel CLI uploads your project folder without reading `.gitignore`, so before running `npx vercel` on a project set up with an older version of Connect, check that `.vercelignore` lists the file. For the published site, add the credential to your host as the `PATCHSTACK_API_KEY` secret; `npx @patchstack/connect go-live` shows the steps for your host.
+It also saves a credential in `.patchstackrc.local.json` and adds that file to `.gitignore` and `.vercelignore`. Do not commit it. The Vercel CLI uploads your project folder without reading `.gitignore`, so before running `npx vercel` on a project set up with an older version of Connect, check that `.vercelignore` lists the file. If you publish from Lovable, Replit, Bolt or a similar builder, there is no key to add. On a host you manage, add the credential as the `PATCHSTACK_API_KEY` secret; `npx @patchstack/connect go-live` shows the steps for your host.
 
 To see what is set up and what is missing at any time, run `npx @patchstack/connect guide`. To print the dashboard link again, run `npx @patchstack/connect status`.
 
