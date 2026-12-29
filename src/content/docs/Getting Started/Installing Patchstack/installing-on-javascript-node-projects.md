@@ -61,7 +61,9 @@ If the assistant refuses to run the install or the `setup` command, see [My AI a
 
 ## Install by hand
 
-Run this in the project folder:
+In the Patchstack App, go to **Sites**, click **Add site** and select **AI-built**, then **Run it yourself**. Copy the command and run it in the folder that has your app's `package.json`. It carries a key, valid for 24 hours, that connects the site to your account.
+
+You can also run the command without a key:
 
 ```bash
 npx @patchstack/connect setup --widget
@@ -69,9 +71,23 @@ npx @patchstack/connect setup --widget
 
 No signup or site ID is needed first. `setup` adds the package with the project's own package manager, creates the site in Patchstack and prints a dashboard link.
 
-- **To connect the site to your account in the same step,** add `--claim-token <token>` with the key from the app's AI-built message.
+- **To connect the site to your account in the same step,** copy the command from the app. It includes `--claim-token <token>`.
 - **In a hosted builder's workspace** (Lovable, Replit and similar), put `PATCHSTACK_ENVIRONMENT=sandbox` in front of the command, as the prompt above does. On your own machine, leave it out.
 - **If you install the package yourself first,** use the package manager that owns the lockfile, and add it to `dependencies`, not `devDependencies`. The runtime guard is loaded by your running app, so a deployment that removes development dependencies would lose it.
+
+### Only check your packages
+
+To have your packages monitored without installing protection, click **Only check my packages** in the same panel, or run:
+
+```bash
+npx @patchstack/connect scan
+```
+
+This suits a project whose npm packages are only build tools, such as a WordPress plugin. `scan` sends the package names and versions from your lockfile. It does not add `@patchstack/connect` to the project or change your build scripts.
+
+- It writes `.patchstackrc.json` and `.patchstackrc.local.json`, and lists the second one in `.gitignore` and `.vercelignore`.
+- If the project has a web page, it can also add the Patchstack Connector and a marker that identifies your live build. To leave the Connector out, set `"widget": false` in `.patchstackrc.json`.
+- Patchstack only knows the packages from your last scan. Run it again when they change.
 
 ## What `setup` changes
 
