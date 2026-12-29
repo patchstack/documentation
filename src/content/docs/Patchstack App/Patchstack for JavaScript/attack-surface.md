@@ -3,7 +3,7 @@ title: "Attack surface"
 excerpt: "A map of a Patchstack for JavaScript app's entry points, the inputs they read and where those inputs can reach — and what Patchstack does with it."
 hidden: false
 createdAt: "Thu Aug 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Thu Aug 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 29 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 4
   label: "Attack surface"
