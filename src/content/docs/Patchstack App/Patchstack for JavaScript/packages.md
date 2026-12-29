@@ -3,7 +3,7 @@ title: "Packages"
 excerpt: "The npm packages a Patchstack for JavaScript app has installed, which are vulnerable, and how close each vulnerability is to code the app runs."
 hidden: false
 createdAt: "Thu Aug 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
-updatedAt: "Thu Aug 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
+updatedAt: "Tue Dec 29 2026 00:00:00 GMT+0000 (Coordinated Universal Time)"
 sidebar:
   order: 2
   label: "Packages"
@@ -14,6 +14,19 @@ The **Packages** tab lists every npm package the app has installed, with its ver
 The list comes from the dependency manifest the connector sends during your build, so it includes transitive dependencies, not only the ones named in your `package.json`.
 
 Click the **Package**, **Vulnerabilities** or **Version** header to sort the list, and again to reverse it. The sort covers the whole list, not only the page you are on, so on an app with hundreds of packages the first page really is the first of them all.
+
+## Which scan the list comes from
+
+A line above this list, and above the vulnerabilities on the app's **Overview** tab, names the build the packages came from and when they were scanned: *From production build 59e73517fc20, scanned Dec 29, 2026, 09:37 AM.* If you just deployed a fix, compare that date with your deploy to see whether the list includes it.
+
+A notice below the line tells you when a fixed vulnerability may still be listed, and what to change:
+
+| Notice | Why | What to do |
+|--------|-----|------------|
+| **This list may be out of date** | Your latest build had no API key, so it could not send its packages. The list shows the last full scan. | Set `PATCHSTACK_API_KEY` where your app is built, then redeploy. |
+| **Fixed vulnerabilities may still be listed** | Your builds are not marked as production, so Patchstack cannot tell which one is live. | Set `PATCHSTACK_ENVIRONMENT=production` where your app is built, then redeploy. |
+
+Set these on the machine or service that runs your production build, for example your CI system or your own server. Keep the API key secret, and do not set `PATCHSTACK_ENVIRONMENT=production` on your own computer.
 
 ## Reachability
 
