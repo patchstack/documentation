@@ -19,9 +19,10 @@ To generate a Developer report, navigate to **Reports** page in Patchstack App, 
 
 - Actions suggested to improve the security of your site
 - Statistics and detailed information about:
-  - amount of vulnerabilities on the site at the moment; 
+  - vulnerabilities that were on the site at any point during the period, including the ones resolved before the report was made;
   - amount of new vulnerabilities that were identified; 
-  - amount of vulnerabilities that have been solved during that period;
+  - amount of vulnerabilities that were resolved during that period, marked **Resolved** in the list;
+  - amount of vulnerabilities resolved in total since the site was connected to Patchstack;
 - Software overview - shows which plugins and themes are currently present on the website and what is the status of each component
 - Shows the total number of attacks blocked during the period
 - Shows the top 3 threat types and top 3 attacking origin countries
