@@ -9,9 +9,19 @@ sidebar:
   label: "Attack surface"
 ---
 
-The **Attack surface** tab describes the shape of your application: its entry points, the inputs each one reads, the sensitive operations those inputs can reach, and which of those links Patchstack could actually prove.
+The **Attack surface** tab describes the shape of your application: its entry points, the inputs each one reads, the sensitive actions those inputs can reach, and which of those links Patchstack could actually prove. A sensitive action is something risky your code does, such as running a database query, sending a web request, or reading and writing files.
 
 It is the input to two things you see elsewhere — the reachability verdicts on [Packages](/patchstack-app/patchstack-for-javascript/packages/), and the protection rules Patchstack can pin to a specific place in your app rather than applying broadly.
+
+## Reading the map
+
+Read the **Map** tab from left to right: where visitors reach your app, what they can send, what your code does with it, and which package does the work. Click a box or a line for details.
+
+- **Red line**: visitor data can reach a vulnerable package. Fix these first.
+- **Green shield**: a rule is set to block attacks on that line.
+- **Amber shield**: a rule is watching that line, but not blocking yet.
+
+The map comes from your last build. It does not show whether protection is on in your live app.
 
 ## Uploading a map
 
@@ -27,23 +37,23 @@ The analysis uses your project's own TypeScript and reads source only. No source
 
 ## Revisions
 
-Maps are kept as revisions. Uploading an identical map updates the current revision's timestamp; uploading a changed one is stored alongside the previous. The header shows which revision you are reading, the framework and analyzer that produced it, when it was first reported, and when it was last seen unchanged.
+Maps are kept as revisions. Uploading an identical map updates the current revision's timestamp; uploading a changed one is stored alongside the previous. The header shows which revision you are reading. **About this build**, at the bottom of the page, shows the framework and analyzer that produced it, when it was first reported, and when it was last seen unchanged.
 
 ## What the map claims, and what it does not
 
 This is best-effort static analysis. It reports the surface it **detected**, and it is explicit about its own gaps rather than presenting a partial picture as a complete one:
 
-- Links between an input and a sensitive operation are marked **proven** or **unproven**. A proven link is one the analyzer traced; an unproven one is a suspicion it could not establish.
+- Links between an input and a sensitive action are marked **proven** or **unproven**. A proven link is one the analyzer traced; an unproven one is a suspicion it could not establish.
 - **Analysis coverage** and **analyzer notes** record what could not be modeled — dynamic property access, computed `require`, reflection, and similar patterns that no amount of parsing resolves.
 - A dependency inventory that could not be completed says **"This inventory is incomplete"** rather than quietly reporting fewer dependencies.
 
 That last point is what keeps the [reachability verdicts](/patchstack-app/patchstack-for-javascript/packages/#reachability) honest. "Not imported" is only claimed against an inventory known to be complete; otherwise the verdict is "unknown".
 
-## Rule readiness and addressability
+## Rule readiness and inputs a rule cannot target
 
 **Rule readiness** shows how much of the surface is described precisely enough for Patchstack to generate a protection rule aimed at one endpoint, rather than a broad rule applied to the whole app.
 
-**Addressability** is the underlying question: can this entry point be named in a way a rule can match at runtime? An entry point the analyzer found but cannot address is still shown — it just cannot be individually protected yet, and the tab says what would settle it.
+**Inputs a rule cannot target** are inputs the analyzer found, but could not tell exactly where they arrive in a request. They are still shown. They just cannot get a rule of their own yet, and the **Rule gaps** tab gives the reason for each one.
 
 ## Rule detections
 
