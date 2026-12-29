@@ -100,7 +100,7 @@ If you used a claim token, the site is already in your account and there is noth
 
 Otherwise, use any one of these:
 
-1. **The widget on your site (shortest).** While the site is unconnected, the widget on your preview shows a one-time **Connect this website** panel. Sign in there.
+1. **The widget on your site (shortest).** While the site is unconnected, select the shield button in the bottom corner of your preview. It opens a one-time **Connect this website** panel, where you sign in.
 2. **The dashboard link.** Open the link that `setup` or `status` printed, and sign in. If you are already signed in, the page names the account the site will be added to and waits for you to confirm. Nothing is added until you do, and **Use a different account** lets you sign in to another one first.
 3. **The terminal.** Run `npx @patchstack/connect claim`, open the link it prints, and sign in or confirm the account in the same way.
 
@@ -112,9 +112,11 @@ The Patchstack Connector is a small floating widget that Connect adds to your si
 
 What the widget shows depends on the site:
 
-- **Not connected yet:** a one-time **Connect this website** panel, for you to sign in.
+- **Not connected yet:** a shield button on your preview that opens a one-time **Connect this website** panel, for you to sign in.
 - **Connected:** a **Report a vulnerability** button, so anyone who spots an issue can report it to you.
 - **Published site:** the connect panel and the owner **Log in** link are hidden from visitors. To see the Patchstack panel on your live site, open it with `#patchstack` on the end of the address, for example `https://example.com/#patchstack`. Visitors do not see it.
+
+**On your preview or local build.** The widget stays minimized as a shield button in the bottom corner, so it does not cover the app while you work on it. Select the button to open the panel. To have the panel open by itself until you close it, set `data-build-mode="true"` on the script tag. Take it off before you publish, because it shows the owner panel to visitors too.
 
 **Signing in.** The sign-in form leads with **Continue with Patchstack**, which signs you in with the account you are already using at app.patchstack.com. It works for SSO and two-factor accounts. E-mail, Google, GitHub and LinkedIn sign-in are underneath.
 
