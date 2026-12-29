@@ -69,6 +69,8 @@ Upgrading the package is the fix. Patchstack shows the version that resolves the
 
 **Let your AI assistant make the change.** Open a vulnerability from the app's own page and select **Copy update prompt to resolve** (**Copy prompt for your AI assistant** when no fixed version exists), then paste the prompt into the assistant that builds your app (Lovable, Bolt, v0, Claude Code and so on). When a fixed version exists, the prompt asks the assistant to update that package in place to it, without swapping it for a different library, and to check that the app still builds; you republish when you are ready. When no fixed version has been released, the prompt asks the assistant where the package is used and whether it could be removed or replaced, and to change nothing until you answer.
 
+**Fix several at once.** On the app's **Overview**, tick the vulnerabilities you want to fix and select **Copy update prompt**. You get one prompt for all of them, with one update per package. Packages with no fixed version are listed apart, and the prompt asks the assistant not to change those yet.
+
 ## Why a package can appear twice
 
 npm allows the same package to be installed at more than one version at once, when two dependencies need incompatible versions. When that happens the package appears once per installed version, because the vulnerability status of each version is genuinely different.
