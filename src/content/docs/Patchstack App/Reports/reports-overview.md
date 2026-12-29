@@ -29,3 +29,5 @@ On the **Reports** page you can view and download all the previously generated P
 To download a report, click **Download** at the right end of its row.
 
 To view and manage your scheduled reports, click on **Scheduled reports** tab. Note that report scheduling is for the Professional and Enterprise plan users.
+
+To get the numbers of all your sites in one CSV file, click **Export account summary**. See **[Account summary](/patchstack-app/reports/account-summary/)**.
