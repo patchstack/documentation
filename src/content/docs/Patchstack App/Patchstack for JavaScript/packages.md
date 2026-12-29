@@ -59,6 +59,8 @@ You are not exposed while you decide. The [runtime guard](/getting-started/insta
 
 **When Patchstack has no rule for it.** Not every advisory has a virtual patch, and switching protection on cannot block one that does not. Open the vulnerability from the app's own page: with protection on, it says *Protection is on, but there is no rule for this vulnerability yet.* To block it before you can upgrade, select **Add a custom rule**. It opens the **Custom rules** section of the app's Protection tab, where you match the request parameter the attack uses and set the rule to **Block**. When Patchstack has a rule that your app has not fetched yet, the panel says it will be deployed on the next sync instead.
 
+**When no rule is possible.** Some vulnerabilities cannot be blocked by a rule at all, including a custom one. The panel then shows **No rule possible** and says *Protection is on, but no rule can block this vulnerability.* Update or remove the package instead.
+
 **Mitigated is not fixed.** A virtual patch blocks attempts to exploit the vulnerability. The vulnerable version is still installed, and the advisory still applies to it. It is a stopgap that buys you time, not a substitute for the upgrade.
 
 Upgrading the package is the fix. Patchstack shows the version that resolves the advisory for the version you have installed, so you can pick a target.
