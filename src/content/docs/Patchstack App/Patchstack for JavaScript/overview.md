@@ -133,6 +133,15 @@ Under the status cards, the **Status** tab says when the app's guard last fetche
 
 A guard checks for new rules every few minutes, and the time is recorded at most every 15 minutes, or sooner when the number of rules changes. A line turns amber after 45 minutes without a fetch: the app may be stopped, asleep, or missing its credential. **Your app has not fetched protection rules from Patchstack yet** means no guard has asked so far.
 
+#### Last seen and Rules last synced
+
+The **App connection** card on the **Overview** tab shows two times, because they measure different things:
+
+- **Last seen** is the last time Patchstack heard from the app in any way it counts as contact: a build, a visitor, its own check of the page, or a rules fetch from the live app.
+- **Rules last synced** is the last time the app fetched its protection rules. It is missing when the app has never fetched any.
+
+An older **Last seen** next to a recent **Rules last synced** is not a fault: the app is still getting its rules.
+
 #### What the rule count means
 
 The number of rules is how many Patchstack handed to the app's guard: rules for the vulnerabilities in your packages, Live hardening rules and your own custom rules. You see it on the **Status** tab, on the **Protection** page, as **Rules delivered** in the Patchstack Connector, and as "protection rules from Patchstack" in the `setup` summary. It is not a count of vulnerabilities or of blocked attacks, and it does not by itself mean that those rules are blocking. An app with no server has no guard to hand rules to, so `setup` leaves the number out.
