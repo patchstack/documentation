@@ -22,6 +22,6 @@ From there you can sign up two ways.
 
 1. Click on the desired service provider and complete the authentication process.
 
-Below is the screen you can see after successful sign-up. From this view you can [add your first sites to Patchstack](/getting-started/adding-your-first-site/).
+After you sign up, Patchstack asks you to connect your first website. Choose your platform, enter the site's domain, and download the Patchstack plugin with your license key already inside. If you'd rather do this later, click **Skip for now and go to dashboard** and [add your first site](/getting-started/adding-your-first-site/) from there.
 
-![](@images/patchstack-adding-first-site.png)
+![](@images/patchstack-signup-add-first-site.png)
