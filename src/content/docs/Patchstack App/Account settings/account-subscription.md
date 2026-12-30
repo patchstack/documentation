@@ -33,3 +33,31 @@ To enter billing information, choose the plan, after which, you will be taken to
 If you have already subscribed to a plan, you can manage it from the same page.  
 You can switch between the Builder and Professional plans in either direction. Your connected sites and apps stay protected during the switch.  
 To move to the Enterprise plan, <a href="https://patchstack.com/contact/enterprise-grade-vulnerability-mitigation/" target="_blank">talk to our sales team</a>.
+
+## When your plan ends
+
+Your plan ends when you cancel it and the period you paid for is over, or when we can't collect a payment and your subscription stops. Your account then becomes inactive:
+
+- Protection and vulnerability alerts are off on all your sites.
+- You and your team can't open your sites or reports.
+- Patchstack stops storing new logs for your sites.
+
+You can still log in to pick a plan, see your invoices and change your account settings.
+
+### How long your data is kept
+
+We keep your account for at least 30 days after your plan ends. After that, we can delete it together with its sites and logs. Deleted data can't be recovered. Your websites themselves are not affected.
+
+The account owner gets three emails before that happens: one when the deletion date is set, one 14 days before it and one 7 days before it. Patchstack App also shows the date when you log in.
+
+**To keep the account, pick a plan before that date.** Logging in is not enough. Picking a plan cancels the deletion, opens your sites again and turns protection back on for the sites that had it.
+
+### Downloading your logs
+
+Until the account is deleted, its owner can download the logs of each site:
+
+1. Log in to [app.patchstack.com](https://app.patchstack.com).
+2. Under **Download your logs**, choose a site.
+3. Click **Download logs**.
+
+You get the site's activity and blocked attacks as a CSV file. A file holds up to 50,000 entries. If there are more, the oldest are left out.
