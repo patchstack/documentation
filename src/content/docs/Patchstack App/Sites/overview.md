@@ -79,7 +79,7 @@ You can use the search-bar, to look up for the sites you have added. After typin
 
 Two switches beside the platform filter narrow the list to the sites carrying the labels above:
 
-- **Not deployed** — apps that have never reported in.
+- **Not live yet** — apps that have never reported in. In the list they are labeled *Not deployed* or *Not published*.
 - **Connector deleted** — sites whose connector told us it had been removed. Sites labeled *Not seen on live site* are not included: that state is worked out from several signals rather than recorded, so there is no exact set to filter on.
 
 Both can be on at once, in which case you get the sites that are both. The switches only appear on accounts with Patchstack for JavaScript, since only apps deploy.
