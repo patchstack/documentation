@@ -29,7 +29,7 @@ A Patchstack for JavaScript site gets a smaller set of tabs than a WordPress sit
 
 | Tab | What it tells you |
 |-----|-------------------|
-| **Overview** | Up to three exploitable vulnerabilities to fix first and what to do about each, whether protection is active, the vulnerabilities found in this app's dependencies, and how many packages are installed. |
+| **Overview** | What Patchstack does for the app right now, up to three exploitable vulnerabilities to fix first and what to do about each, whether protection is active, the vulnerabilities found in this app's dependencies, and how many packages are installed. |
 | **[Packages](/patchstack-app/patchstack-for-javascript/packages/)** | Every npm package the app has installed, which are vulnerable, and how close each vulnerability is to code the app actually runs. |
 | **Activity** | The app's [deploy history](/patchstack-app/patchstack-for-javascript/deploy-history/): what each build changed about the installed packages, and whether it brought in anything already known to be vulnerable. |
 | **[Attack surface](/patchstack-app/patchstack-for-javascript/attack-surface/)** | The app's entry points, the inputs they read, and where those inputs can reach. Populated by the map that `setup` and production builds upload. |
@@ -136,6 +136,16 @@ Patchstack only dates a deploy it actually witnessed — one known build handing
 Reporting your dependencies tells you what is vulnerable. The **runtime guard** installed by `setup` is what stops those vulnerabilities being exploited while you upgrade — the JavaScript equivalent of the virtual patching Patchstack applies to WordPress sites.
 
 The guard fetches the rules Patchstack generated for the vulnerable packages this site actually has, and reports every rule that matched, including matches it allowed through. A new rule starts in detect-only mode and begins blocking once the evidence justifies it, so protection does not arrive as a wall of false positives.
+
+### What is active right now
+
+The card at the top of the **Overview** tab says what Patchstack currently does for the app:
+
+- **Monitors** is how many packages are checked for known vulnerabilities.
+- **Rules** is how many protection rules the app received on its last counted check. See [what the rule count means](#what-the-rule-count-means).
+- **Blocks** says whether attacks that match those rules are stopped. Without protection they are detected, but still reach the app.
+
+The line under them names the next step, such as publishing the app or enabling protection. An app that protection cannot run on has no **Rules** entry. **Hide** folds the card down to its headline, and **Show** opens it again. The card is not shown once Connect has been removed from the project.
 
 ### Is the guard getting its rules?
 
