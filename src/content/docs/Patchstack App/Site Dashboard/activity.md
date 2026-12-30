@@ -34,7 +34,7 @@ Package changes on WordPress and Drupal sites are listed from the day Patchstack
 
 The list goes back 10,000 entries. To see older ones, pick an earlier period.
 
-Blocked threats, users and content go back 12 months, or 24 months on Enterprise. We keep your site's activity while the site is in your Patchstack account. When you remove the site or delete your account, its activity is deleted too.
+Blocked threats, users and content go back 12 months, or 24 months on Enterprise. We keep your site's activity while the site is in your Patchstack account. When you remove the site or delete your account, its activity is deleted too. The same happens when your account is deleted [after your plan ended](/patchstack-app/account-settings/account-subscription/#when-your-plan-ends).
 
 ## Choosing what WordPress logs
 
