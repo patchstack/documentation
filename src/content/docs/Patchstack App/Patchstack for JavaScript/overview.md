@@ -165,7 +165,8 @@ The Protection card and the widget show **Active** (on an app's card, **Protecti
 
 Before that, what you see depends on the guard:
 
-- **Protected in preview** — protection is on your plan and the app's guard has fetched its rules in the last three hours, for example in your builder's preview. Your live app is not covered yet: publish (or deploy) to protect it. If your build has reported that it went live and Patchstack has not seen it, the card says so instead.
+- **Protected in preview** — protection is on your plan and the app's guard has fetched its rules in the last three hours, for example in your builder's preview. Your live app is not covered yet: publish (or deploy) to protect it. If your build has reported that it went live, or you marked it as production with `PATCHSTACK_ENVIRONMENT`, and Patchstack has not seen it, the card says so instead.
+- **Not seen live yet** — protection is on your plan and you marked the build as production with `PATCHSTACK_ENVIRONMENT`, but Patchstack has not seen the live app or heard from its guard recently. The widget shows **Protection pending**. Open your live site once, or wait for the daily check.
 - **Waiting for publish** or **Waiting for deployment** — no guard is running yet. The card is gray rather than red: nothing is live, so nothing is exposed. The widget shows **Not published** or **Not deployed**.
 
 If your plan includes protection, it starts on its own once the app is live; there is nothing to switch on. "Protected in preview" does not mean that every vulnerability on the app has a rule.
