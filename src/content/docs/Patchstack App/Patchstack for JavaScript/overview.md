@@ -99,6 +99,8 @@ Two things to know:
 
 An app without runtime protection on its server still relies on builds, visitors and the scheduled page fetch. If it has none of those for 3 days, it reads as **Unresponsive**.
 
+A static app, one with no server, is the exception. It has nothing running that can report in, so it is never counted as **Unresponsive** for being quiet. After a day without contact its **Last sync** turns amber and stays amber, and Patchstack keeps checking its packages. It is counted as **Unresponsive** only when the Patchstack package is reported as removed.
+
 ## When the site was last deployed
 
 Beside those timestamps, a Patchstack for JavaScript site's header carries a **deploy status**. Building and deploying are separate events, and Patchstack tracks them separately.

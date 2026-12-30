@@ -37,7 +37,7 @@ Let's go through some more important table columns to explain the data shown.
 The tabs above the table filter the list. A site can appear under more than one tab at the same time, so the tab numbers do not add up to your total number of sites.
 
 - **All** — every site you can see.
-- **Unresponsive** — sites Patchstack has lost: nothing heard from them for 3 days. A WordPress site whose last sync could not reach the plugin is listed after 24 hours. A site that is only **delayed** (quiet for between 1 and 3 days) is not listed here. A JavaScript app can stay connected without visitors: see [Apps with few or no visitors](/patchstack-app/patchstack-for-javascript/overview/#apps-with-few-or-no-visitors).
+- **Unresponsive** — sites Patchstack has lost: nothing heard from them for 3 days. A WordPress site whose last sync could not reach the plugin is listed after 24 hours. A site that is only **delayed** (quiet for between 1 and 3 days) is not listed here. A static JavaScript app, one with no server, is not listed for being quiet. Other JavaScript apps can stay connected without visitors: see [Apps with few or no visitors](/patchstack-app/patchstack-for-javascript/overview/#apps-with-few-or-no-visitors).
 - **Not synced yet** — sites that have never reported to Patchstack. They are not counted as unresponsive. Static sites never report in, so they are listed in neither tab.
 - **Vulnerable** — sites carrying a medium or high vulnerability that no RapidMitigate rule is currently holding off. Unresponsive sites are left out, because their vulnerability data is stale.
 - **Outdated** — sites with outdated software. The same set the dashboard counts under Outdated.
